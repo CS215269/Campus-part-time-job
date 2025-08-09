@@ -16,3 +16,16 @@ vite.config.*.timestamp*
 # Use the pnpm
 package-lock.json
 yarn.lock
+
+# IDE
+.idea
+.vscode
+.cursor
+
+# openapi-generator
+api-client
+openapi-generator-cli.jar
+get-api-by-openapi-generator-cli.bat
+
+.cursor/mcp.json
+.cursor/mcp.json

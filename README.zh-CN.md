@@ -13,20 +13,6 @@
 
 V3 Admin Vite 是一个精心制作的后台管理系统模板，基于 Vue3、Vite、TypeScript、Element Plus 等主流技术，并且具备良好的 AI Vibe Coding 体验！
 
-## 通知
-
-> [!IMPORTANT]
-> 欢迎体验全新的 5.0 版本，它是一次匠心之作！如果对你有帮助，欢迎点个 Star 支持一下。
-
-> [!WARNING]
-> 4.x 版本如果没有严重的 BUG 将不再维护！[点击切换到 4.x 分支](https://github.com/un-pany/v3-admin-vite/tree/4.x)
-
-> [!TIP]
-> 正式推出付费服务，如果不想自己动手，但想移除 TS 或其他模块？试试懒人套餐！[点击看看](https://github.com/un-pany/v3-admin-vite/issues/225)
-
-> [!NOTE]
-> 如果你有移动端 H5 需求，试试新的开源模板 [MobVue](https://github.com/un-pany/mobvue)。
-
 ## 使用
 
 <details>
@@ -207,25 +193,12 @@ pnpm test
 
 **UnoCSS**：具有高性能且极具灵活性的即时原子化 CSS 引擎
 
-## 项目预览图
+## 在我的项目中:
 
-![preview](./src/common/assets/images/docs/preview.png)
+与一个正在开发中的校园兼职管理后端系统对接,接口文档利用OpenAPI生成
 
-## 贡献者
-
-在此感谢所有的贡献者！
-
-<a href="https://github.com/un-pany/v3-admin-vite/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=un-pany/v3-admin-vite">
-</a>
-
-## 公众号
-
-新的尝试，欢迎关注
-
-<a href="https://mp.weixin.qq.com/s/artNHKubYNRBlsrxD7eXXA">
-  <img src="https://github.com/user-attachments/assets/529bac73-f9e3-4311-94d0-3db57216b771">
-</a>
+- 主要任务: 提供方便的交互,优雅地渲染数据,提交请求,简单的权限管理
+- 接口文档:利用 'openapi-generator-cli' 生成,保持在 'src/api-client' 中
 
 ## License
 

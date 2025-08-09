@@ -13,20 +13,6 @@
 
 V3 Admin Vite is a well-crafted backend management system template, built with popular technologies such as Vue3, Vite, TypeScript, and Element Plus, and offers a great AI Vibe Coding experience!
 
-## Notifications
-
-> [!IMPORTANT]
-> Welcome to experience the brand-new version 5.0, a masterpiece crafted with great care! If it helps you, feel free to give a Star to show your support.
-
-> [!WARNING]
-> Version 4.x will no longer be maintained unless there are critical bugs! [Click to switch to the 4.x branch](https://github.com/un-pany/v3-admin-vite/tree/4.x)
-
-> [!TIP]
-> Paid services are officially launched! If you don’t want to do it yourself but want to remove TS or other modules, try the lazy package! [Click to check it out](https://github.com/un-pany/v3-admin-vite/issues/225)
-
-> [!NOTE]
-> If you have mobile web app requirements, give the new open-source template [MobVue](https://github.com/un-pany/mobvue) a try.
-
 ## Usage
 
 <details>
@@ -207,25 +193,12 @@ pnpm test
 
 **UnoCSS**: A high-performance, flexible atomic CSS engine
 
-## Project Preview Image
+## In my project:
 
-![preview](./src/common/assets/images/docs/preview.png)
+Interface with a campus part-time job management backend system under development, and the interface documentation is generated using OpenAPI
 
-## Contributors
-
-A big thank you to all the contributors!
-
-<a href="https://github.com/un-pany/v3-admin-vite/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=un-pany/v3-admin-vite">
-</a>
-
-## ‌WeChat Official Account‌
-
-New attempts, welcome to follow
-
-<a href="https://mp.weixin.qq.com/s/artNHKubYNRBlsrxD7eXXA">
-  <img src="https://github.com/user-attachments/assets/529bac73-f9e3-4311-94d0-3db57216b771">
-</a>
+- Main tasks: Provide convenient interaction, render data elegantly, submit requests, and manage permissions simply
+- Interface documentation: Generated using 'openApi-Generatory-cli' and kept in 'src/api-client'
 
 ## License
 

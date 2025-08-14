@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 import { useUserStore } from "@/pinia/stores/user"
-import Admin from "./components/Admin.vue"
-import Editor from "./components/Editor.vue"
+import Employer from "./components/Employer.vue"
+import Student from "./components/Student.vue"
 
 const userStore = useUserStore()
 
-const isAdmin = userStore.roles.includes("admin")
+const isStu = userStore.roles.includes("Student") || userStore.roles.includes("ROLE_STUDENT") || userStore.roles.includes("STUDENT")
 </script>
 
 <template>
-  <component :is="isAdmin ? Admin : Editor" />
+  <component :is="isStu ? Student : Employer" />
 </template>

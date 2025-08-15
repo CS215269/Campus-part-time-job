@@ -155,6 +155,94 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         }
       }
     ]
+  },
+  {
+    path: "/jobs",
+    component: Layouts,
+    redirect: "/jobs/list",
+    name: "Jobs",
+    meta: {
+      title: "岗位管理",
+      elIcon: "Briefcase",
+      roles: ["ROLE_EMPLOYER"],
+      alwaysShow: true
+    },
+    children: [
+      {
+        path: "list",
+        component: () => import("@/pages/jobs/list/index.vue"),
+        name: "JobList",
+        meta: {
+          title: "岗位列表",
+          roles: ["ROLE_EMPLOYER"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "create",
+        component: () => import("@/pages/jobs/create/index.vue"),
+        name: "JobCreate",
+        meta: {
+          title: "发布岗位",
+          roles: ["ROLE_EMPLOYER"],
+          hidden: true
+        }
+      },
+      {
+        path: "edit/:id",
+        component: () => import("@/pages/jobs/edit/index.vue"),
+        name: "JobEdit",
+        meta: {
+          title: "编辑岗位",
+          roles: ["ROLE_EMPLOYER"],
+          hidden: true
+        }
+      },
+      {
+        path: "detail/:id",
+        component: () => import("@/pages/jobs/detail/index.vue"),
+        name: "JobDetail",
+        meta: {
+          title: "岗位详情",
+          roles: ["ROLE_EMPLOYER"],
+          hidden: true
+        }
+      }
+    ]
+  },
+  {
+    path: "/job-market",
+    component: Layouts,
+    redirect: "/job-market/list",
+    name: "JobMarket",
+    meta: {
+      title: "兼职市场",
+      elIcon: "Shop",
+      roles: ["ROLE_STUDENT"],
+      keepAlive: true
+    },
+    children: [
+      {
+        path: "list",
+        component: () => import("@/pages/jobs/student-list/index.vue"),
+        name: "StudentJobList",
+        meta: {
+          title: "兼职列表",
+          roles: ["ROLE_STUDENT"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "detail/:id",
+        component: () => import("@/pages/jobs/student-detail/index.vue"),
+        name: "StudentJobDetail",
+        meta: {
+          title: "兼职详情",
+          roles: ["ROLE_STUDENT"],
+          hidden: true
+        }
+      }
+    ]
   }
 ]
 

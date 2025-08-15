@@ -26,13 +26,13 @@ onMounted(async () => {
   try {
     // 获取企业信息完善状态
     const profileStatus = await getEmployerProfileStatusApi()
-    if (profileStatus.code === 200) {
+    if (profileStatus.code === 0) {
       stats.value.profileCompleted = profileStatus.data || false
     }
 
     // 获取企业岗位列表
     const jobsResponse = await getEmployerJobsApi()
-    if (jobsResponse.code === 200) {
+    if (jobsResponse.code === 0) {
       const jobs = jobsResponse.data || []
       recentJobs.value = jobs.slice(0, 5)
       stats.value.totalJobs = jobs.length

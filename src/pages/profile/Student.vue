@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { FormInstance, FormRules } from "element-plus"
-import type { StudentProfileRequestData } from "./apis/type"
+import type { RealNameVerificationResponse, StudentProfileRequestData } from "./apis/type"
 import {
   Check,
   Close,
@@ -16,12 +16,19 @@ import {
 } from "@element-plus/icons-vue"
 import { ElMessage } from "element-plus"
 import { onMounted, reactive, ref } from "vue"
-import { getStudentProfileApi, updateStudentProfileApi } from "./apis"
+import { createStudentProfileApi, getStudentProfileApi, getStudentProfileStatusApi, updateStudentProfileApi } from "./apis"
+import RealNameVerification from "./components/RealNameVerification.vue"
 
 const formRef = ref<FormInstance>()
 const isEditing = ref(false)
 const saving = ref(false)
 const profileCompleted = ref(false)
+const hasProfile = ref(false)
+
+// 实名认证相关状态
+const showVerificationDialog = ref(false)
+const verificationStatus = ref<"none" | "pending" | "approved" | "rejected">("none")
+const verificationData = ref<RealNameVerificationResponse | null>(null)
 
 const formData = reactive<StudentProfileRequestData>({
   fullName: "",
@@ -66,19 +73,33 @@ const rules: FormRules = {
 
 async function loadProfile() {
   try {
-    const response = await getStudentProfileApi()
-    if (response.code === 0 && response.data) {
-      const profile = response.data
-      Object.assign(formData, {
-        fullName: profile.fullName || "",
-        gender: profile.gender || "男",
-        age: profile.age || "",
-        major: profile.major || "",
-        className: profile.className || "",
-        phoneNumber: profile.phoneNumber || ""
-      })
-      Object.assign(originalData, formData)
-      profileCompleted.value = profile.profileCompleted || false
+    // 首先检查个人信息状态
+    const statusResponse = await getStudentProfileStatusApi()
+    if (statusResponse.code === 0) {
+      console.log("个人信息状态响应:", statusResponse.data)
+      hasProfile.value = Boolean(statusResponse.data) === true
+      profileCompleted.value = statusResponse.data?.profileCompleted || false
+    }
+    console.log("个人信息状态:", hasProfile.value, profileCompleted.value)
+    // 如果已有个人信息，则加载详细信息
+    if (hasProfile.value) {
+      const profileResponse = await getStudentProfileApi()
+      if (profileResponse.code === 0 && profileResponse.data) {
+        const profile = profileResponse.data
+        Object.assign(formData, {
+          fullName: profile.fullName || "",
+          gender: profile.gender || "男",
+          age: profile.age || "",
+          major: profile.major || "",
+          className: profile.className || "",
+          phoneNumber: profile.phoneNumber || ""
+        })
+        Object.assign(originalData, formData)
+        profileCompleted.value = profile.profileCompleted || false
+      }
+    } else {
+      // 如果没有个人信息，设置为编辑模式
+      isEditing.value = true
     }
   } catch (error) {
     ElMessage.error("加载个人信息失败")
@@ -102,25 +123,48 @@ async function handleSave() {
     await formRef.value.validate()
     saving.value = true
 
-    const response = await updateStudentProfileApi({
+    const requestData = {
       ...formData,
       age: formData.age.toString()
-    })
+    }
+
+    let response
+    if (hasProfile.value) {
+      // 已有个人信息，执行更新
+      response = await updateStudentProfileApi(requestData)
+    } else {
+      // 没有个人信息，执行创建
+      response = await createStudentProfileApi(requestData)
+    }
 
     if (response.code === 0) {
-      ElMessage.success("个人信息更新成功")
+      const successMessage = hasProfile.value ? "个人信息更新成功" : "个人信息创建成功"
+      ElMessage.success(successMessage)
       Object.assign(originalData, formData)
       isEditing.value = false
       profileCompleted.value = true
+      hasProfile.value = true
     } else {
-      ElMessage.error(response.message || "更新失败")
+      ElMessage.error(response.message || "保存失败")
     }
   } catch (error) {
-    ElMessage.error("更新失败")
+    const errorMessage = hasProfile.value ? "更新失败" : "创建失败"
+    ElMessage.error(errorMessage)
     console.error(error)
   } finally {
     saving.value = false
   }
+}
+
+// 处理实名认证
+function handleRealNameVerification() {
+  showVerificationDialog.value = true
+}
+
+// 处理实名认证完成
+function handleVerificationCompleted(data: RealNameVerificationResponse) {
+  verificationData.value = data
+  verificationStatus.value = data.status || "pending"
 }
 
 onMounted(() => {
@@ -140,12 +184,29 @@ onMounted(() => {
             <span class="header-title">学生个人信息</span>
           </div>
           <div class="header-right">
-            <el-tag :type="profileCompleted ? 'success' : 'warning'" effect="light">
-              {{ profileCompleted ? '已完善' : '未完善' }}
-            </el-tag>
+            <div class="status-tags">
+              <el-tag :type="profileCompleted ? 'success' : 'warning'" effect="light" class="status-tag">
+                {{ hasProfile ? (profileCompleted ? '已完善' : '未完善') : '未创建' }}
+              </el-tag>
+              <el-tag
+                :type="verificationStatus === 'approved' ? 'success' : verificationStatus === 'pending' ? 'info' : verificationStatus === 'rejected' ? 'danger' : 'warning'"
+                effect="light"
+                class="status-tag"
+              >
+                <el-icon v-if="verificationStatus === 'approved'">
+                  <!-- <Verified /> -->
+                </el-icon>
+                {{
+                  verificationStatus === 'rejected' ? '未通过' : '未认证'
+                }}
+              </el-tag>
+            </div>
           </div>
         </div>
       </template>
+
+      <!-- verificationStatus === 'approved' ? '已实名' :
+                  verificationStatus === 'pending' ? '审核中' : -->
 
       <div class="profile-content">
         <el-row :gutter="20">
@@ -230,6 +291,40 @@ onMounted(() => {
                 {{ profileCompleted ? '信息已完善' : '请完善个人信息' }}
               </p>
             </div>
+
+            <div class="verification-section">
+              <h4><el-icon><Verified /></el-icon> 实名认证</h4>
+              <div class="verification-status">
+                <el-alert
+                  :title="verificationStatus === 'approved' ? '实名认证已通过' : verificationStatus === 'pending' ? '实名认证审核中' : verificationStatus === 'rejected' ? '实名认证未通过' : '尚未进行实名认证'"
+                  :type="verificationStatus === 'approved' ? 'success' : verificationStatus === 'pending' ? 'info' : verificationStatus === 'rejected' ? 'error' : 'warning'"
+                  :closable="false"
+                  show-icon
+                >
+                  <div v-if="verificationStatus === 'none'">
+                    完成实名认证可提高求职成功率
+                  </div>
+                  <div v-else-if="verificationStatus === 'pending'">
+                    您的实名认证正在审核中，请耐心等待
+                  </div>
+                  <div v-else-if="verificationStatus === 'approved'">
+                    认证通过时间：{{ verificationData?.verifiedAt || '未知' }}
+                  </div>
+                  <div v-else-if="verificationStatus === 'rejected' && verificationData?.rejectReason">
+                    拒绝原因：{{ verificationData.rejectReason }}
+                  </div>
+                </el-alert>
+              </div>
+              <el-button
+                type="primary"
+                @click="handleRealNameVerification"
+                :disabled="verificationStatus === 'pending'"
+                class="verification-btn"
+              >
+                <el-icon><Verified /></el-icon>
+                {{ verificationStatus === 'none' ? '开始认证' : verificationStatus === 'rejected' ? '重新认证' : '查看详情' }}
+              </el-button>
+            </div>
           </el-col>
         </el-row>
       </div>
@@ -242,7 +337,7 @@ onMounted(() => {
           size="large"
           :icon="Edit"
         >
-          编辑信息
+          {{ hasProfile ? '编辑信息' : '完善信息' }}
         </el-button>
         <template v-else>
           <el-button @click="handleCancel" size="large" :icon="Close">
@@ -255,11 +350,17 @@ onMounted(() => {
             size="large"
             :icon="Check"
           >
-            保存
+            {{ hasProfile ? '保存' : '创建' }}
           </el-button>
         </template>
       </div>
     </el-card>
+
+    <!-- 实名认证对话框 -->
+    <RealNameVerification
+      v-model:visible="showVerificationDialog"
+      @verified="handleVerificationCompleted"
+    />
   </div>
 </template>
 
@@ -287,6 +388,18 @@ onMounted(() => {
   gap: 12px;
 }
 
+.status-tags {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.status-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .header-title {
   font-size: 18px;
   font-weight: 600;
@@ -308,7 +421,8 @@ onMounted(() => {
 }
 
 .info-section,
-.stats-section {
+.stats-section,
+.verification-section {
   background: #f8f9fa;
   padding: 20px;
   border-radius: 8px;
@@ -316,7 +430,8 @@ onMounted(() => {
 }
 
 .info-section h4,
-.stats-section h4 {
+.stats-section h4,
+.verification-section h4 {
   margin: 0 0 12px 0;
   color: #303133;
   display: flex;
@@ -337,6 +452,15 @@ onMounted(() => {
   color: #606266;
   font-size: 14px;
   text-align: center;
+}
+
+.verification-status {
+  margin-bottom: 16px;
+}
+
+.verification-btn {
+  width: 100%;
+  margin-top: 8px;
 }
 
 .form-actions {

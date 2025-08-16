@@ -9,6 +9,15 @@ export function getStudentProfileApi() {
   })
 }
 
+/** 创建学生个人信息 */
+export function createStudentProfileApi(data: Profile.StudentProfileRequestData) {
+  return request<Profile.StudentProfileResponseData>({
+    url: "/profile/student",
+    method: "post",
+    data
+  })
+}
+
 /** 更新学生个人信息 */
 export function updateStudentProfileApi(data: Profile.StudentProfileRequestData) {
   return request<Profile.StudentProfileResponseData>({
@@ -26,6 +35,15 @@ export function getEmployerProfileApi() {
   })
 }
 
+/** 创建用人单位个人信息 */
+export function createEmployerProfileApi(data: Profile.EmployerProfileRequestData) {
+  return request<Profile.EmployerProfileResponseData>({
+    url: "/profile/employer",
+    method: "post",
+    data
+  })
+}
+
 /** 更新用人单位个人信息 */
 export function updateEmployerProfileApi(data: Profile.EmployerProfileRequestData) {
   return request<Profile.EmployerProfileResponseData>({
@@ -35,10 +53,52 @@ export function updateEmployerProfileApi(data: Profile.EmployerProfileRequestDat
   })
 }
 
+/** 获取学生个人信息完善状态 */
+export function getStudentProfileStatusApi() {
+  return request<Profile.ProfileStatusResponseData>({
+    url: "/profile/student/status",
+    method: "get"
+  })
+}
+
+/** 获取用人单位个人信息完善状态 */
+export function getEmployerProfileStatusApi() {
+  return request<Profile.ProfileStatusResponseData>({
+    url: "/profile/employer/status",
+    method: "get"
+  })
+}
+
 /** 获取个人信息完善状态 */
 export function getProfileStatusApi() {
   return request<Profile.ProfileStatusResponseData>({
     url: "/profile/status",
     method: "get"
+  })
+}
+
+/** 获取实名认证状态 */
+export function getRealNameVerificationApi() {
+  return request<Profile.RealNameVerificationResponseData>({
+    url: "/profile/real-name-verification",
+    method: "get"
+  })
+}
+
+/** 提交实名认证 */
+export function submitRealNameVerificationApi(data: Profile.RealNameVerificationRequestData) {
+  return request<Profile.RealNameVerificationResponseData>({
+    url: "/profile/real-name-verification",
+    method: "post",
+    data
+  })
+}
+
+/** 更新实名认证信息 */
+export function updateRealNameVerificationApi(data: Profile.RealNameVerificationRequestData) {
+  return request<Profile.RealNameVerificationResponseData>({
+    url: "/profile/real-name-verification",
+    method: "put",
+    data
   })
 }

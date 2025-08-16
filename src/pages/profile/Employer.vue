@@ -15,12 +15,13 @@ import {
 } from "@element-plus/icons-vue"
 import { ElMessage } from "element-plus"
 import { onMounted, reactive, ref } from "vue"
-import { getEmployerProfileApi, updateEmployerProfileApi } from "./apis"
+import { createEmployerProfileApi, getEmployerProfileApi, getEmployerProfileStatusApi, updateEmployerProfileApi } from "./apis"
 
 const formRef = ref<FormInstance>()
 const isEditing = ref(false)
 const saving = ref(false)
 const profileCompleted = ref(false)
+const hasProfile = ref(false)
 
 const formData = reactive<EmployerProfileRequestData>({
   name: "",
@@ -65,15 +66,33 @@ const rules: FormRules = {
 
 async function loadProfile() {
   try {
-    const response = await getEmployerProfileApi()
-    if (response.code === 0 && response.data) {
-      const profile = response.data
-      Object.assign(formData, {
-        name: profile.name || "",
-        email: profile.email || ""
-      })
-      Object.assign(originalData, formData)
-      profileCompleted.value = profile.profileCompleted || false
+    // 首先检查企业信息状态
+    const statusResponse = await getEmployerProfileStatusApi()
+    if (statusResponse.code === 0) {
+      hasProfile.value = statusResponse.data?.profileCompleted || false
+      profileCompleted.value = statusResponse.data?.profileCompleted || false
+    }
+
+    // 如果已有企业信息，则加载详细信息
+    if (hasProfile.value) {
+      const profileResponse = await getEmployerProfileApi()
+      if (profileResponse.code === 0 && profileResponse.data) {
+        const profile = profileResponse.data
+        Object.assign(formData, {
+          name: profile.name || "",
+          email: profile.email || "",
+          phone: profile.phone || "",
+          address: profile.address || "",
+          industry: profile.industry || "",
+          description: profile.description || "",
+          website: profile.website || ""
+        })
+        Object.assign(originalData, formData)
+        profileCompleted.value = profile.profileCompleted || false
+      }
+    } else {
+      // 如果没有企业信息，设置为编辑模式
+      isEditing.value = true
     }
   } catch {
     ElMessage.error("加载企业信息失败")
@@ -96,18 +115,28 @@ async function handleSave() {
     await formRef.value.validate()
     saving.value = true
 
-    const response = await updateEmployerProfileApi(formData)
+    let response
+    if (hasProfile.value) {
+      // 已有企业信息，执行更新
+      response = await updateEmployerProfileApi(formData)
+    } else {
+      // 没有企业信息，执行创建
+      response = await createEmployerProfileApi(formData)
+    }
 
     if (response.code === 0) {
-      ElMessage.success("企业信息更新成功")
+      const successMessage = hasProfile.value ? "企业信息更新成功" : "企业信息创建成功"
+      ElMessage.success(successMessage)
       Object.assign(originalData, formData)
       isEditing.value = false
       profileCompleted.value = true
+      hasProfile.value = true
     } else {
-      ElMessage.error(response.message || "更新失败")
+      ElMessage.error(response.message || "保存失败")
     }
   } catch {
-    ElMessage.error("更新失败")
+    const errorMessage = hasProfile.value ? "更新失败" : "创建失败"
+    ElMessage.error(errorMessage)
   } finally {
     saving.value = false
   }
@@ -131,7 +160,7 @@ onMounted(() => {
           </div>
           <div class="header-right">
             <el-tag :type="profileCompleted ? 'success' : 'warning'" effect="light">
-              {{ profileCompleted ? '已完善' : '未完善' }}
+              {{ hasProfile ? (profileCompleted ? '已完善' : '未完善') : '未创建' }}
             </el-tag>
           </div>
         </div>
@@ -267,7 +296,7 @@ onMounted(() => {
           size="large"
           :icon="Edit"
         >
-          编辑信息
+          {{ hasProfile ? '编辑信息' : '完善信息' }}
         </el-button>
         <template v-else>
           <el-button @click="handleCancel" size="large" :icon="Close">
@@ -280,7 +309,7 @@ onMounted(() => {
             size="large"
             :icon="Check"
           >
-            保存
+            {{ hasProfile ? '保存' : '创建' }}
           </el-button>
         </template>
       </div>

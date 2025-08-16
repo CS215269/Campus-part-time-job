@@ -1,3 +1,35 @@
+export interface RealNameVerificationRequestData {
+  /** 真实姓名 */
+  realName: string
+  /** 身份证号 */
+  idCardNumber: string
+  /** 身份证正面照片 */
+  idCardFrontImage?: string
+  /** 身份证背面照片 */
+  idCardBackImage?: string
+}
+
+export interface RealNameVerificationResponse {
+  /** 认证ID */
+  id?: number
+  /** 用户ID */
+  userId?: number
+  /** 真实姓名 */
+  realName?: string
+  /** 身份证号 */
+  idCardNumber?: string
+  /** 身份证正面照片URL */
+  idCardFrontImage?: string
+  /** 身份证背面照片URL */
+  idCardBackImage?: string
+  /** 认证状态：pending-待审核，approved-已通过，rejected-已拒绝 */
+  status?: "pending" | "approved" | "rejected"
+  /** 认证时间 */
+  verifiedAt?: string
+  /** 拒绝原因 */
+  rejectReason?: string
+}
+
 export interface StudentProfileRequestData {
   /** 学生姓名 */
   fullName: string
@@ -91,3 +123,4 @@ export interface ApiResponseData<T = any> {
 export type StudentProfileResponseData = ApiResponseData<StudentProfileResponse>
 export type EmployerProfileResponseData = ApiResponseData<EmployerProfileResponse>
 export type ProfileStatusResponseData = ApiResponseData<ProfileStatusResponse>
+export type RealNameVerificationResponseData = ApiResponseData<RealNameVerificationResponse>

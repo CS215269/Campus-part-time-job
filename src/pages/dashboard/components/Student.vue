@@ -119,7 +119,7 @@ onMounted(async () => {
           <template #header>
             <div class="card-header">
               <span>最新岗位推荐</span>
-              <el-button type="primary" size="small">
+              <el-button type="primary" size="small" @click="$router.push('/job-market/list')">
                 查看全部
               </el-button>
             </div>

@@ -4,13 +4,18 @@ import { ElMessage } from "element-plus"
 import { onMounted, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { getJobDetailApi } from "../api"
+import JobApplicationDialog from "../components/JobApplicationDialog.vue"
 
 const route = useRoute()
 const router = useRouter()
 
 const loading = ref(false)
 const jobDetail = ref<JobDetail | null>(null)
+const applicationDialogRef = ref()
 
+/**
+ * 获取岗位详情
+ */
 async function fetchJobDetail() {
   const id = Number(route.params.id)
   if (!id) {
@@ -37,14 +42,43 @@ async function fetchJobDetail() {
   }
 }
 
+/**
+ * 返回列表
+ */
 function handleBack() {
   router.push("/job-market/list")
 }
 
+/**
+ * 申请成功回调
+ */
+function handleApplySuccess() {
+  ElMessage.success("申请成功！您可以在个人中心查看申请状态。")
+}
+
+/**
+ * 打开申请对话框
+function handleApply() {
+  if (applicationDialogRef.value) {
+    applicationDialogRef.value.openDialog()
+  }
+}
+ */
+
+/**
+ * 格式化日期
+ * @param dateString 日期字符串
+ * @returns 格式化后的日期字符串
+ */
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString()
 }
 
+/**
+ * 格式化日期时间
+ * @param dateString 日期时间字符串
+ * @returns 格式化后的日期时间字符串
+ */
 function formatDateTime(dateString: string) {
   return new Date(dateString).toLocaleString()
 }
@@ -133,7 +167,13 @@ onMounted(() => {
         </div>
 
         <div class="job-actions">
-          <el-button type="primary" size="large" @click="handleBack">
+          <JobApplicationDialog
+            ref="applicationDialogRef"
+            :job-id="jobDetail.jobId"
+            :job-title="jobDetail.jobTitle"
+            @success="handleApplySuccess"
+          />
+          <el-button size="large" @click="handleBack">
             返回列表
           </el-button>
         </div>

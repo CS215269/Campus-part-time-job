@@ -63,3 +63,27 @@ export interface ApiResponse<T = any> {
   message: string
   data: T
 }
+
+// 申请相关类型定义
+export interface JobApplicationRequest {
+  jobId: number
+  applicationNote?: string
+}
+
+export interface JobApplicationResponse {
+  id: number
+  jobId: number
+  jobTitle: string
+  employerName: string
+  status: ApplicationStatus
+  applicationNote: string
+  applicationTime: string
+  viewedTime?: string
+  interviewTime?: string
+  hiredTime?: string
+  employerFeedback?: string
+  withdrawnTime?: string
+  withdrawalReason?: string
+}
+
+export type ApplicationStatus = "APPLIED" | "VIEWED" | "INTERVIEW_INVITED" | "HIRED" | "REJECTED" | "WITHDRAWN" | "CANCELLED"

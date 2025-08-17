@@ -207,6 +207,16 @@ export const dynamicRoutes: RouteRecordRaw[] = [
           roles: ["ROLE_EMPLOYER"],
           hidden: true
         }
+      },
+      {
+        path: "applications",
+        component: () => import("@/pages/jobs/student-applications/EmployerApplications.vue"),
+        name: "EmployerApplications",
+        meta: {
+          title: "求职申请",
+          roles: ["ROLE_EMPLOYER"],
+          keepAlive: true
+        }
       }
     ]
   },
@@ -240,6 +250,16 @@ export const dynamicRoutes: RouteRecordRaw[] = [
           title: "兼职详情",
           roles: ["ROLE_STUDENT"],
           hidden: true
+        }
+      },
+      {
+        path: "applications",
+        component: () => import("@/pages/jobs/student-applications/index.vue"),
+        name: "StudentApplications",
+        meta: {
+          title: "申请记录",
+          roles: ["ROLE_STUDENT"],
+          keepAlive: true
         }
       }
     ]

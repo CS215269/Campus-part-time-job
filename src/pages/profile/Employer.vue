@@ -69,8 +69,8 @@ async function loadProfile() {
     // 首先检查企业信息状态
     const statusResponse = await getEmployerProfileStatusApi()
     if (statusResponse.code === 0) {
-      hasProfile.value = statusResponse.data?.profileCompleted || false
-      profileCompleted.value = statusResponse.data?.profileCompleted || false
+      hasProfile.value = Boolean(statusResponse.data || false)
+      profileCompleted.value = Boolean(statusResponse.data || false)
     }
 
     // 如果已有企业信息，则加载详细信息

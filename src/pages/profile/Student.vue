@@ -16,7 +16,7 @@ import {
 } from "@element-plus/icons-vue"
 import { ElMessage } from "element-plus"
 import { onMounted, reactive, ref } from "vue"
-import { createStudentProfileApi, getStudentProfileApi, getStudentProfileStatusApi, updateStudentProfileApi } from "./apis"
+import { createStudentProfileApi, getRealNameVerificationApi, getStudentProfileApi, getStudentProfileStatusApi, updateStudentProfileApi } from "./apis"
 import RealNameVerification from "./components/RealNameVerification.vue"
 
 const formRef = ref<FormInstance>()
@@ -27,7 +27,7 @@ const hasProfile = ref(false)
 
 // 实名认证相关状态
 const showVerificationDialog = ref(false)
-const verificationStatus = ref<"none" | "pending" | "approved" | "rejected">("none")
+const verificationStatus = ref<string>("none")
 const verificationData = ref<RealNameVerificationResponse | null>(null)
 
 const formData = reactive<StudentProfileRequestData>({
@@ -101,6 +101,9 @@ async function loadProfile() {
       // 如果没有个人信息，设置为编辑模式
       isEditing.value = true
     }
+
+    // 加载实名认证状态
+    await loadVerificationStatus()
   } catch (error) {
     ElMessage.error("加载个人信息失败")
     console.error(error)
@@ -156,6 +159,19 @@ async function handleSave() {
   }
 }
 
+// 加载实名认证状态
+async function loadVerificationStatus() {
+  try {
+    const response = await getRealNameVerificationApi()
+    if (response.code === 0 && response.data) {
+      verificationData.value = response.data
+      verificationStatus.value = response.data.status || "none"
+    }
+  } catch (error) {
+    console.error("加载实名认证状态失败:", error)
+  }
+}
+
 // 处理实名认证
 function handleRealNameVerification() {
   showVerificationDialog.value = true
@@ -165,6 +181,8 @@ function handleRealNameVerification() {
 function handleVerificationCompleted(data: RealNameVerificationResponse) {
   verificationData.value = data
   verificationStatus.value = data.status || "pending"
+  // 重新加载实名认证状态
+  loadVerificationStatus()
 }
 
 onMounted(() => {
@@ -197,7 +215,9 @@ onMounted(() => {
                   <!-- <Verified /> -->
                 </el-icon>
                 {{
-                  verificationStatus === 'rejected' ? '未通过' : '未认证'
+                  verificationStatus === 'approved' ? '已实名'
+                  : verificationStatus === 'pending' ? '审核中'
+                    : verificationStatus === 'rejected' ? '未通过' : '未认证'
                 }}
               </el-tag>
             </div>
@@ -240,8 +260,8 @@ onMounted(() => {
               <el-form-item label="年龄" prop="age">
                 <el-input-number
                   v-model="formData.age"
-                  :min="16"
-                  :max="30"
+                  :min="8"
+                  :max="60"
                   placeholder="请输入年龄"
                   controls-position="right"
                 />
@@ -310,8 +330,8 @@ onMounted(() => {
                   <div v-else-if="verificationStatus === 'approved'">
                     认证通过时间：{{ verificationData?.verifiedAt || '未知' }}
                   </div>
-                  <div v-else-if="verificationStatus === 'rejected' && verificationData?.rejectReason">
-                    拒绝原因：{{ verificationData.rejectReason }}
+                  <div v-else-if="verificationStatus === 'rejected' && verificationData?.rejectionReason">
+                    拒绝原因：{{ verificationData.rejectionReason }}
                   </div>
                 </el-alert>
               </div>

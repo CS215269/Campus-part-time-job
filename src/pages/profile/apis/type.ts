@@ -1,33 +1,52 @@
 export interface RealNameVerificationRequestData {
   /** 真实姓名 */
-  realName: string
-  /** 身份证号 */
-  idCardNumber: string
-  /** 身份证正面照片 */
-  idCardFrontImage?: string
-  /** 身份证背面照片 */
-  idCardBackImage?: string
-}
-
-export interface RealNameVerificationResponse {
-  /** 认证ID */
-  id?: number
-  /** 用户ID */
-  userId?: number
-  /** 真实姓名 */
   realName?: string
   /** 身份证号 */
   idCardNumber?: string
-  /** 身份证正面照片URL */
-  idCardFrontImage?: string
-  /** 身份证背面照片URL */
-  idCardBackImage?: string
-  /** 认证状态：pending-待审核，approved-已通过，rejected-已拒绝 */
-  status?: "pending" | "approved" | "rejected"
-  /** 认证时间 */
+  /** 身份证正面照片 */
+  frontPhotoUrl?: string
+  /** 身份证背面照片 */
+  backPhotoUrl?: string
+}
+
+/**
+ * 响应数据
+ *
+ * 实名认证响应数据
+ */
+export interface RealNameVerificationResponse {
+  /**
+   * 身份证背面照片URL
+   */
+  backPhotoUrl?: string
+  /**
+   * 创建时间
+   */
+  createdAt?: string
+  /**
+   * 身份证正面照片URL
+   */
+  frontPhotoUrl?: string
+  /**
+   * 认证ID
+   */
+  id?: number
+  /**
+   * 拒绝原因
+   */
+  rejectionReason?: string
+  /**
+   * 认证状态
+   */
+  status?: string
+  /**
+   * 学生ID
+   */
+  studentId?: number
+  /**
+   * 认证时间
+   */
   verifiedAt?: string
-  /** 拒绝原因 */
-  rejectReason?: string
 }
 
 export interface StudentProfileRequestData {
@@ -124,3 +143,4 @@ export type StudentProfileResponseData = ApiResponseData<StudentProfileResponse>
 export type EmployerProfileResponseData = ApiResponseData<EmployerProfileResponse>
 export type ProfileStatusResponseData = ApiResponseData<ProfileStatusResponse>
 export type RealNameVerificationResponseData = ApiResponseData<RealNameVerificationResponse>
+export type PendingVerificationsResponseData = ApiResponseData<RealNameVerificationResponse[]>

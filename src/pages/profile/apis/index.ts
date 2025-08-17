@@ -64,7 +64,7 @@ export function getStudentProfileStatusApi() {
 /** 获取用人单位个人信息完善状态 */
 export function getEmployerProfileStatusApi() {
   return request<Profile.ProfileStatusResponseData>({
-    url: "/profile/employer/status",
+    url: "profile/employer/status",
     method: "get"
   })
 }
@@ -72,7 +72,7 @@ export function getEmployerProfileStatusApi() {
 /** 获取个人信息完善状态 */
 export function getProfileStatusApi() {
   return request<Profile.ProfileStatusResponseData>({
-    url: "/profile/status",
+    url: "profile/status",
     method: "get"
   })
 }
@@ -80,25 +80,39 @@ export function getProfileStatusApi() {
 /** 获取实名认证状态 */
 export function getRealNameVerificationApi() {
   return request<Profile.RealNameVerificationResponseData>({
-    url: "/profile/real-name-verification",
+    url: "verification/status",
     method: "get"
   })
 }
 
 /** 提交实名认证 */
-export function submitRealNameVerificationApi(data: Profile.RealNameVerificationRequestData) {
+export function submitRealNameVerificationApi(data: FormData) {
   return request<Profile.RealNameVerificationResponseData>({
-    url: "/profile/real-name-verification",
+    url: "verification/submit",
     method: "post",
-    data
+    data,
+    headers: {
+      "Content-Type": "multipart/form-data"
+    }
   })
 }
 
-/** 更新实名认证信息 */
-export function updateRealNameVerificationApi(data: Profile.RealNameVerificationRequestData) {
+/** 审核认证申请（管理员） */
+export function reviewVerificationApi(verificationId: number, approved: boolean, reason?: string) {
   return request<Profile.RealNameVerificationResponseData>({
-    url: "/profile/real-name-verification",
-    method: "put",
-    data
+    url: `/api/verification/review/${verificationId}`,
+    method: "post",
+    params: {
+      approved,
+      reason: reason || undefined
+    }
+  })
+}
+
+/** 获取待审核申请（管理员） */
+export function getPendingVerificationsApi() {
+  return request<Profile.PendingVerificationsResponseData>({
+    url: "/api/verification/pending",
+    method: "get"
   })
 }

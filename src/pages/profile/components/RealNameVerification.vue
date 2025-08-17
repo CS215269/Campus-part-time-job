@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FormInstance, FormRules, UploadProps, UploadUserFile } from "element-plus"
+import type { FormInstance, FormRules, UploadUserFile } from "element-plus"
 import type { RealNameVerificationRequestData, RealNameVerificationResponse } from "../apis/type"
 import {
   Close,
@@ -8,7 +8,8 @@ import {
   Upload
 } from "@element-plus/icons-vue"
 import { ElMessage } from "element-plus"
-import { onMounted, reactive, ref } from "vue"
+import { onMounted, reactive, ref, watch } from "vue"
+import { getRealNameVerificationApi, submitRealNameVerificationApi } from "../apis"
 
 const props = defineProps<{
   visible: boolean
@@ -22,44 +23,36 @@ const emit = defineEmits<{
 // 监听props变化
 watch(() => props.visible, (newVal) => {
   visible.value = newVal
+  loadVerificationStatus()
 })
 
 const visible = ref(props.visible)
 
 const formRef = ref<FormInstance>()
 const saving = ref(false)
-const verificationStatus = ref<"none" | "pending" | "approved" | "rejected">("none")
+const verificationStatus = ref<string>("none")
 const verificationData = ref<RealNameVerificationResponse | null>(null)
 
 const formData = reactive<RealNameVerificationRequestData>({
   realName: "",
   idCardNumber: "",
-  idCardFrontImage: "",
-  idCardBackImage: ""
+  frontPhotoUrl: "",
+  backPhotoUrl: ""
 })
 
+const frontFile = ref<File | null>(null)
+const backFile = ref<File | null>(null)
+
 const rules: FormRules = {
-  realName: [
-    { required: true, message: "请输入真实姓名", trigger: "blur" },
-    { min: 2, max: 20, message: "姓名长度在 2 到 20 个字符", trigger: "blur" }
-  ],
-  idCardNumber: [
-    { required: true, message: "请输入身份证号", trigger: "blur" },
-    {
-      pattern: /^[1-9]\d{5}(18|19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dX]$/i,
-      message: "请输入正确的身份证号码",
-      trigger: "blur"
-    }
-  ]
+  // 根据YAML规范，只需要上传身份证照片，不需要填写姓名和身份证号
 }
 
 const frontFileList = ref<UploadUserFile[]>([])
 const backFileList = ref<UploadUserFile[]>([])
 
 function createUploadHandler(type: "front" | "back") {
-  // const handler: UploadProps["onChange"] = (uploadFile) => {
-  // const handleUpload: UploadProps["onChange"] = (uploadFile: raw) => {
   return (uploadFile: UploadUserFile) => {
+    console.log("上传文件:", uploadFile)
     if (uploadFile.raw) {
       if (!uploadFile.raw.type.startsWith("image/")) {
         ElMessage.error("请上传图片文件")
@@ -73,59 +66,69 @@ function createUploadHandler(type: "front" | "back") {
       const reader = new FileReader()
       reader.onload = (e) => {
         if (type === "front") {
-          formData.idCardFrontImage = e.target?.result as string
+          if (uploadFile.raw) {
+            frontFile.value = uploadFile.raw
+          }
+          formData.frontPhotoUrl = e.target?.result as string
+          frontFileList.value = [{
+            name: uploadFile.name,
+            url: URL.createObjectURL(uploadFile.raw!)
+          }]
         } else {
-          formData.idCardBackImage = e.target?.result as string
+          if (uploadFile.raw) {
+            backFile.value = uploadFile.raw
+          }
+          formData.backPhotoUrl = e.target?.result as string
+          backFileList.value = [{
+            name: uploadFile.name,
+            url: URL.createObjectURL(uploadFile.raw!)
+          }]
         }
       }
       reader.readAsDataURL(uploadFile.raw)
     }
   }
 }
-const beforeUpload: UploadProps["beforeUpload"] = (rawFile) => {
-  if (!rawFile.type.startsWith("image/")) {
-    ElMessage.error("请上传图片文件")
-    return false
-  }
-  if (rawFile.size > 5 * 1024 * 1024) {
-    ElMessage.error("图片大小不能超过5MB")
-    return false
-  }
-  return true
-}
+
+const handleFrontChange = createUploadHandler("front")
+const handleBackChange = createUploadHandler("back")
 
 function handleRemove(type: "front" | "back") {
   if (type === "front") {
-    formData.idCardFrontImage = ""
+    frontFile.value = null
+    formData.frontPhotoUrl = ""
     frontFileList.value = []
   } else {
-    formData.idCardBackImage = ""
+    backFile.value = null
+    formData.backPhotoUrl = ""
     backFileList.value = []
   }
 }
 
 async function loadVerificationStatus() {
   try {
-    // Mock API - 获取实名认证状态
-    // const response = await getRealNameVerificationApi()
-    // if (response.code === 0 && response.data) {
-    //   verificationData.value = response.data
-    //   verificationStatus.value = response.data.status || 'none'
-    //   if (response.data.realName) {
-    //     formData.realName = response.data.realName
-    //   }
-    //   if (response.data.idCardNumber) {
-    //     formData.idCardNumber = response.data.idCardNumber
-    //   }
-    //   if (response.data.idCardFrontImage) {
-    //     formData.idCardFrontImage = response.data.idCardFrontImage
-    //     frontFileList.value = [{ name: '身份证正面', url: response.data.idCardFrontImage }]
-    //   }
-    //   if (response.data.idCardBackImage) {
-    //     formData.idCardBackImage = response.data.idCardBackImage
-    //     backFileList.value = [{ name: '身份证背面', url: response.data.idCardBackImage }]
-    //   }
-    // }
+    console.log("加载实名认证状态...")
+    const response = await getRealNameVerificationApi()
+    if (response.code === 0 && response.data) {
+      verificationData.value = response.data
+      verificationStatus.value = response.data.status || "none"
+      console.log("实名认证响应:", response.data)
+      console.log("实名认证状态:", verificationStatus.value)
+      // if (response.data.) {
+      //   formData.realName = response.data.realName
+      // }
+      // if (response.data.idCardNumber) {
+      // formData.idCardNumber = response.data.idCardNumber
+      // }
+      if (response.data.frontPhotoUrl) {
+        formData.frontPhotoUrl = response.data.frontPhotoUrl
+        frontFileList.value = [{ name: "身份证正面", url: response.data.frontPhotoUrl }]
+      }
+      if (response.data.backPhotoUrl) {
+        formData.backPhotoUrl = response.data.backPhotoUrl
+        backFileList.value = [{ name: "身份证背面", url: response.data.backPhotoUrl }]
+      }
+    }
   } catch (error) {
     console.error("加载实名认证状态失败:", error)
   }
@@ -138,22 +141,28 @@ async function handleSubmit() {
     await formRef.value.validate()
     saving.value = true
 
-    // Mock API - 提交实名认证
-    // const response = await submitRealNameVerificationApi(formData)
-    // if (response.code === 0) {
-    //   ElMessage.success('实名认证提交成功，请等待审核')
-    //   verificationStatus.value = 'pending'
-    //   emit('verified', response.data)
-    //   emit('update:visible', false)
-    // } else {
-    //   ElMessage.error(response.message || '提交失败')
-    // }
+    // 验证文件是否已上传
+    if (!frontFile.value || !backFile.value) {
+      ElMessage.error("请上传身份证正反面照片")
+      return
+    }
 
-    // Mock 成功响应
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    ElMessage.success("实名认证提交成功，请等待审核")
-    verificationStatus.value = "pending"
-    emit("update:visible", false)
+    // 创建FormData对象
+    const formDataObj = new FormData()
+    formDataObj.append("frontPhoto", frontFile.value)
+    formDataObj.append("backPhoto", backFile.value)
+
+    const response = await submitRealNameVerificationApi(formDataObj)
+    if (response.code === 0) {
+      ElMessage.success("实名认证提交成功，请等待审核")
+      verificationStatus.value = "PENDING"
+      if (response.data) {
+        emit("verified", response.data)
+      }
+      emit("update:visible", false)
+    } else {
+      ElMessage.error(response.message || "提交失败")
+    }
   } catch (error) {
     ElMessage.error("提交失败")
     console.error(error)
@@ -169,9 +178,7 @@ function handleClose() {
 }
 
 onMounted(() => {
-  if (props.visible) {
-    loadVerificationStatus()
-  }
+  console.log("实名认证组件已挂载")
 })
 </script>
 
@@ -187,19 +194,19 @@ onMounted(() => {
       <!-- 认证状态显示 -->
       <div v-if="verificationStatus !== 'none'" class="status-section">
         <el-alert
-          :title="verificationStatus === 'pending' ? '审核中' : verificationStatus === 'approved' ? '已通过' : '已拒绝'"
-          :type="verificationStatus === 'pending' ? 'info' : verificationStatus === 'approved' ? 'success' : 'error'"
+          :title="verificationStatus === 'PENDING' ? '审核中' : verificationStatus === 'approved' ? '已通过' : '已拒绝'"
+          :type="verificationStatus === 'PENDING' ? 'info' : verificationStatus === 'approved' ? 'success' : 'error'"
           :closable="false"
           show-icon
         >
-          <div v-if="verificationStatus === 'pending'">
+          <div v-if="verificationStatus === 'PENDING'">
             您的实名认证信息正在审核中，请耐心等待
           </div>
           <div v-else-if="verificationStatus === 'approved'">
             恭喜！您的实名认证已通过审核
           </div>
-          <div v-else-if="verificationStatus === 'rejected' && verificationData?.rejectReason">
-            拒绝原因：{{ verificationData.rejectReason }}
+          <div v-else-if="verificationStatus === 'rejected' && verificationData?.rejectionReason">
+            拒绝原因：{{ verificationData.rejectionReason }}
           </div>
         </el-alert>
       </div>
@@ -213,24 +220,7 @@ onMounted(() => {
         label-width="120px"
         class="verification-form"
       >
-        <el-form-item label="真实姓名" prop="realName">
-          <el-input
-            v-model="formData.realName"
-            placeholder="请输入真实姓名（与身份证一致）"
-            :disabled="verificationStatus === 'pending'"
-          />
-        </el-form-item>
-
-        <el-form-item label="身份证号" prop="idCardNumber">
-          <el-input
-            v-model="formData.idCardNumber"
-            placeholder="请输入18位身份证号码"
-            maxlength="18"
-            :disabled="verificationStatus === 'pending'"
-          />
-        </el-form-item>
-
-        <el-form-item label="身份证照片">
+        <el-form-item label="身份证照片" required>
           <div class="upload-section">
             <div class="upload-item">
               <div class="upload-label">
@@ -241,12 +231,12 @@ onMounted(() => {
                 v-model:file-list="frontFileList"
                 class="upload-area"
                 :auto-upload="false"
-                :show-file-list="false"
-                :before-upload="beforeUpload"
-                :disabled="verificationStatus === 'pending'"
-                @change="(file, files) => createUploadHandler('front')"
+                :show-file-list="true"
+                :disabled="verificationStatus === 'PENDING'"
+                @change="handleFrontChange"
               >
-                <div v-if="!formData.idCardFrontImage" class="upload-placeholder">
+                <!-- :before-upload="beforeUpload" -->
+                <div v-if="!formData.frontPhotoUrl" class="upload-placeholder">
                   <el-icon><Upload /></el-icon>
                   <div>点击上传正面照片</div>
                   <div class="upload-tip">
@@ -254,7 +244,7 @@ onMounted(() => {
                   </div>
                 </div>
                 <div v-else class="upload-preview">
-                  <img :src="formData.idCardFrontImage" alt="身份证正面">
+                  <img :src="formData.frontPhotoUrl" alt="身份证正面">
                   <div class="preview-actions">
                     <el-button
                       type="danger"
@@ -262,7 +252,7 @@ onMounted(() => {
                       :icon="Close"
                       circle
                       @click.stop="handleRemove('front')"
-                      :disabled="verificationStatus === 'pending'"
+                      :disabled="verificationStatus === 'PENDING'"
                     />
                   </div>
                 </div>
@@ -278,12 +268,13 @@ onMounted(() => {
                 v-model:file-list="backFileList"
                 class="upload-area"
                 :auto-upload="false"
-                :show-file-list="false"
-                :before-upload="beforeUpload"
-                :disabled="verificationStatus === 'pending'"
-                @change="(file, files) => createUploadHandler('back')"
+                :show-file-list="true"
+                :disabled="verificationStatus === 'PENDING'"
+                @change="handleBackChange"
               >
-                <div v-if="!formData.idCardBackImage" class="upload-placeholder">
+                <!-- :before-upload="beforeUpload" -->
+
+                <div v-if="!formData.backPhotoUrl" class="upload-placeholder">
                   <el-icon><Upload /></el-icon>
                   <div>点击上传背面照片</div>
                   <div class="upload-tip">
@@ -291,7 +282,7 @@ onMounted(() => {
                   </div>
                 </div>
                 <div v-else class="upload-preview">
-                  <img :src="formData.idCardBackImage" alt="身份证背面">
+                  <img :src="formData.backPhotoUrl" alt="身份证背面">
                   <div class="preview-actions">
                     <el-button
                       type="danger"
@@ -299,7 +290,7 @@ onMounted(() => {
                       :icon="Close"
                       circle
                       @click.stop="handleRemove('back')"
-                      :disabled="verificationStatus === 'pending'"
+                      :disabled="verificationStatus === 'PENDING'"
                     />
                   </div>
                 </div>
@@ -316,9 +307,10 @@ onMounted(() => {
               :closable="false"
             >
               <ul>
-                <li>请确保填写的真实姓名与身份证信息一致</li>
-                <li>身份证照片需清晰完整，无遮挡、无反光</li>
-                <li>认证通过后不可修改，请仔细核对信息</li>
+                <li>请上传清晰的身份证正反面照片</li>
+                <li>身份证照片需完整无遮挡，无反光</li>
+                <li>(未来的功能)系统将自动识别身份证信息进行实名认证</li>
+                <li>认证通过后不可修改，请仔细核对照片</li>
                 <li>我们承诺保护您的个人信息安全</li>
               </ul>
             </el-alert>
@@ -337,12 +329,12 @@ onMounted(() => {
           type="primary"
           @click="handleSubmit"
           :loading="saving"
-          :disabled="verificationStatus === 'pending'"
+          :disabled="verificationStatus === 'PENDING'"
         >
           <el-icon v-if="saving">
             <Loading />
           </el-icon>
-          {{ verificationStatus === 'pending' ? '审核中' : '提交认证' }}
+          {{ verificationStatus === 'PENDING' ? '审核中' : '提交认证' }}
         </el-button>
       </div>
     </template>

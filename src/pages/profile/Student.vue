@@ -173,7 +173,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="student-profile-container">
+  <div class="app-container student-profile-container">
     <el-card class="profile-card">
       <template #header>
         <div class="card-header">
@@ -364,150 +364,105 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .student-profile-container {
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
+  .profile-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
-.profile-card {
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
 
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
 
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+        .header-title {
+          font-size: 18px;
+          font-weight: 600;
+          color: #303133;
+        }
+      }
 
-.status-tags {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+      .status-tags {
+        display: flex;
+        gap: 8px;
+        align-items: center;
 
-.status-tag {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
+        .status-tag {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+      }
+    }
 
-.header-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: #303133;
-}
+    .user-avatar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
 
-.user-avatar {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
+    .profile-content {
+      margin-top: 20px;
 
-.profile-content {
-  margin-top: 20px;
-}
+      .info-col {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
 
-.info-col {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
+        .info-section,
+        .stats-section,
+        .verification-section {
+          background: #f8f9fa;
+          padding: 20px;
+          border-radius: 8px;
+          border-left: 4px solid #409eff;
 
-.info-section,
-.stats-section,
-.verification-section {
-  background: #f8f9fa;
-  padding: 20px;
-  border-radius: 8px;
-  border-left: 4px solid #409eff;
-}
+          h4 {
+            margin: 0 0 12px 0;
+            color: #303133;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+          }
 
-.info-section h4,
-.stats-section h4,
-.verification-section h4 {
-  margin: 0 0 12px 0;
-  color: #303133;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-}
+          p {
+            margin: 8px 0;
+            color: #606266;
+            font-size: 14px;
+            line-height: 1.5;
+          }
 
-.info-section p {
-  margin: 8px 0;
-  color: #606266;
-  font-size: 14px;
-  line-height: 1.5;
-}
+          .progress-text {
+            margin: 8px 0 0 0;
+            color: #606266;
+            font-size: 14px;
+            text-align: center;
+          }
 
-.progress-text {
-  margin: 8px 0 0 0;
-  color: #606266;
-  font-size: 14px;
-  text-align: center;
-}
+          .verification-status {
+            margin-bottom: 16px;
+          }
 
-.verification-status {
-  margin-bottom: 16px;
-}
+          .verification-btn {
+            width: 100%;
+            margin-top: 8px;
+          }
+        }
+      }
 
-.verification-btn {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.form-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid #ebeef5;
-}
-
-.el-form-item {
-  margin-bottom: 20px;
-}
-
-.el-radio {
-  margin-right: 16px;
-}
-
-.el-radio:hover {
-  color: #409eff;
-}
-
-:deep(.el-input__wrapper) {
-  border-radius: 6px;
-}
-
-:deep(.el-input-number) {
-  width: 100%;
-}
-
-@media (max-width: 768px) {
-  .student-profile-container {
-    padding: 12px;
-  }
-
-  .profile-content {
-    margin-top: 16px;
-  }
-
-  .info-col {
-    margin-top: 20px;
-  }
-
-  .info-section,
-  .stats-section {
-    padding: 16px;
+      .form-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #ebeef5;
+      }
+    }
   }
 }
 </style>

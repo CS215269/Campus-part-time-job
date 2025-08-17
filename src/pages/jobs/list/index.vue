@@ -127,7 +127,7 @@ onMounted(() => {
     <el-card class="filter-container">
       <el-form :inline="true" :model="queryParams" class="demo-form-inline">
         <el-form-item label="岗位状态">
-          <el-select v-model="queryParams.status" placeholder="请选择状态" clearable @change="handleQuery">
+          <el-select v-model="queryParams.status" placeholder="请选择状态" clearable @change="handleQuery" style="width: 160px;">
             <el-option label="草稿" value="DRAFT" />
             <el-option label="已发布" value="PUBLISHED" />
             <el-option label="已关闭" value="CLOSED" />

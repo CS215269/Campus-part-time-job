@@ -46,7 +46,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="employer-dashboard">
+  <div class="app-container employer-dashboard">
     <el-row :gutter="20">
       <el-col :span="6">
         <el-card class="stat-card">

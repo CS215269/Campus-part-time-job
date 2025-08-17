@@ -104,7 +104,7 @@ onMounted(() => {
           />
         </el-form-item>
         <el-form-item label="岗位分类">
-          <el-select v-model="queryParams.category" placeholder="请选择分类" clearable @change="handleQuery">
+          <el-select v-model="queryParams.category" placeholder="请选择分类" clearable @change="handleQuery" style="width: 160px;">
             <el-option label="技术类" value="技术类" />
             <el-option label="服务类" value="服务类" />
             <el-option label="教育类" value="教育类" />

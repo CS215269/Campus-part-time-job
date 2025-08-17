@@ -160,7 +160,7 @@ onMounted(() => {
         </el-form-item>
 
         <el-form-item label="岗位分类" prop="category">
-          <el-select v-model="form.category" placeholder="请选择岗位分类" style="width: 100%;">
+          <el-select v-model="form.category" placeholder="请选择岗位分类" style="width: 160px;">
             <el-option
               v-for="category in jobCategories"
               :key="category"

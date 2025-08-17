@@ -213,7 +213,7 @@ onMounted(() => {
                 <el-select
                   v-model="formData.industry"
                   placeholder="请选择所属行业"
-                  style="width: 100%"
+                  style="width: 160px;"
                 >
                   <el-option label="互联网/IT" value="internet" />
                   <el-option label="教育/培训" value="education" />
@@ -317,7 +317,7 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .employer-profile-container {
   padding: 20px;
   max-width: 1400px;
@@ -368,24 +368,24 @@ onMounted(() => {
   padding: 20px;
   border-radius: 8px;
   border-left: 4px solid #67c23a;
+
+  h4 {
+    margin: 0 0 12px 0;
+    color: #303133;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+  }
 }
 
-.info-section h4,
-.stats-section h4,
-.benefits-section h4 {
-  margin: 0 0 12px 0;
-  color: #303133;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-}
-
-.info-section p {
-  margin: 8px 0;
-  color: #606266;
-  font-size: 14px;
-  line-height: 1.5;
+.info-section {
+  p {
+    margin: 8px 0;
+    color: #606266;
+    font-size: 14px;
+    line-height: 1.5;
+  }
 }
 
 .progress-text {
@@ -402,11 +402,11 @@ onMounted(() => {
   margin: 8px 0;
   color: #606266;
   font-size: 14px;
-}
 
-.benefit-item .el-icon {
-  color: #67c23a;
-  font-size: 16px;
+  .el-icon {
+    color: #67c23a;
+    font-size: 16px;
+  }
 }
 
 .form-actions {
@@ -416,45 +416,5 @@ onMounted(() => {
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid #ebeef5;
-}
-
-.el-form-item {
-  margin-bottom: 20px;
-}
-
-:deep(.el-input__wrapper) {
-  border-radius: 6px;
-}
-
-:deep(.el-select) {
-  width: 100%;
-}
-
-:deep(.el-textarea__inner) {
-  border-radius: 6px;
-}
-
-@media (max-width: 768px) {
-  .employer-profile-container {
-    padding: 12px;
-  }
-
-  .profile-content {
-    margin-top: 16px;
-  }
-
-  .info-col {
-    margin-top: 20px;
-  }
-
-  .info-section,
-  .stats-section,
-  .benefits-section {
-    padding: 16px;
-  }
-
-  .el-form {
-    label-width: 100px !important;
-  }
 }
 </style>

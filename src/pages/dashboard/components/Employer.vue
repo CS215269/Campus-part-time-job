@@ -124,7 +124,7 @@ onMounted(async () => {
           <template #header>
             <div class="card-header">
               <span>我的岗位</span>
-              <el-button type="primary" size="small">
+              <el-button type="primary" size="small" @click="$router.push('/jobs/create')">
                 发布新岗位
               </el-button>
             </div>

@@ -127,6 +127,12 @@ function handleLogin() {
             登 录
           </el-button>
         </el-form>
+        <!-- <p>还没有账号?请先<a href="/register">注册</a></p> -->
+        <el-text size="large">
+          还没有账号?请先<el-link underline="always" type="primary">
+            注册
+          </el-link>
+        </el-text>
       </div>
     </div>
   </div>

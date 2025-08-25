@@ -130,6 +130,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         name: "ProfileIndex",
         meta: {
           title: "个人信息",
+          elIcon: "User",
           roles: ["ROLE_STUDENT", "ROLE_EMPLOYER"],
           hidden: true
         }
@@ -140,6 +141,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         name: "StudentProfile",
         meta: {
           title: "学生个人信息",
+          elIcon: "School",
           roles: ["ROLE_STUDENT"],
           keepAlive: true
         }
@@ -150,6 +152,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         name: "EmployerProfile",
         meta: {
           title: "企业信息",
+          elIcon: "OfficeBuilding",
           roles: ["ROLE_EMPLOYER"],
           keepAlive: true
         }
@@ -174,6 +177,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         name: "JobList",
         meta: {
           title: "岗位列表",
+          elIcon: "List",
           roles: ["ROLE_EMPLOYER"],
           keepAlive: true
         }
@@ -238,6 +242,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         name: "StudentJobList",
         meta: {
           title: "兼职列表",
+          elIcon: "List",
           roles: ["ROLE_STUDENT"],
           keepAlive: true
         }
@@ -258,6 +263,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         name: "StudentApplications",
         meta: {
           title: "申请记录",
+          elIcon: "Document",
           roles: ["ROLE_STUDENT"],
           keepAlive: true
         }

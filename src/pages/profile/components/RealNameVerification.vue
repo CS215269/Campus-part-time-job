@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FormInstance, FormRules, UploadUserFile } from "element-plus"
+import type { FormInstance, UploadUserFile } from "element-plus"
 import type { RealNameVerificationRequestData, RealNameVerificationResponse } from "../apis/type"
 import {
   Close,
@@ -42,10 +42,6 @@ const formData = reactive<RealNameVerificationRequestData>({
 
 const frontFile = ref<File | null>(null)
 const backFile = ref<File | null>(null)
-
-const rules: FormRules = {
-  // 根据YAML规范，只需要上传身份证照片，不需要填写姓名和身份证号
-}
 
 const frontFileList = ref<UploadUserFile[]>([])
 const backFileList = ref<UploadUserFile[]>([])
@@ -177,6 +173,25 @@ function handleClose() {
   emit("update:visible", false)
 }
 
+/**
+ *
+ * @param relativePath 相对路径或完整URL
+ * @returns 完整的图片URL
+ */
+function getFullImageUrl(relativePath: string): string {
+  // 如果已经是完整URL则直接返回
+  if (relativePath.startsWith("http")) {
+    const url = new URL(relativePath)
+    return url.toString()
+  }
+
+  // 否则构建完整URL
+  // @todo: 这里的baseUrl需要根据实际情况调整
+  const baseUrl = "http://localhost:8080"
+  const url = new URL(`${baseUrl}${relativePath}`)
+  return url.toString()
+}
+
 onMounted(() => {
   console.log("实名认证组件已挂载")
 })
@@ -216,7 +231,6 @@ onMounted(() => {
         v-if="verificationStatus !== 'approved'"
         ref="formRef"
         :model="formData"
-        :rules="rules"
         label-width="120px"
         class="verification-form"
       >
@@ -244,7 +258,7 @@ onMounted(() => {
                   </div>
                 </div>
                 <div v-else class="upload-preview">
-                  <img :src="formData.frontPhotoUrl" alt="身份证正面">
+                  <img :src="getFullImageUrl(formData.frontPhotoUrl)" alt="身份证正面">
                   <div class="preview-actions">
                     <el-button
                       type="danger"
@@ -282,7 +296,7 @@ onMounted(() => {
                   </div>
                 </div>
                 <div v-else class="upload-preview">
-                  <img :src="formData.backPhotoUrl" alt="身份证背面">
+                  <img :src="getFullImageUrl(formData.backPhotoUrl)" alt="身份证背面">
                   <div class="preview-actions">
                     <el-button
                       type="danger"

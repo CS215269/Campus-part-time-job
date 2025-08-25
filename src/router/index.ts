@@ -160,6 +160,27 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: "/resume",
+    name: "StudentResume",
+    component: Layouts,
+    meta: {
+      title: "我的简历",
+      roles: ["ROLE_STUDENT"]
+    },
+    children: [
+      {
+        path: "resume",
+        component: () => import("@/pages/resume/index.vue"),
+        name: "ResumeIndex",
+        meta: {
+          title: "简历首页",
+          elIcon: "Document",
+          keepAlive: true
+        }
+      }
+    ]
+  },
+  {
     path: "/jobs",
     component: Layouts,
     redirect: "/jobs/list",

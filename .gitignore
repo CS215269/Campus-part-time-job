@@ -23,10 +23,6 @@ yarn.lock
 .cursor
 
 # openapi-generator
-api-client
 openapi-generator-cli.jar
 get-api-by-openapi-generator-cli.bat
-
-.cursor/mcp.json
-.cursor/mcp.json
-.cursor/mcp.json
+api-doc/

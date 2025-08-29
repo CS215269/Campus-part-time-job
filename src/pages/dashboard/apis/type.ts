@@ -7,7 +7,7 @@ export interface ProfileStatusResponse {
 export interface JobsResponse {
   code: number
   data: Array<{
-    id: string
+    jobId: string
     jobTitle: string
     employer?: string
     status?: "PUBLISHED" | "DRAFT"

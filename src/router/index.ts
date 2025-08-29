@@ -290,6 +290,53 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         }
       }
     ]
+  },
+  {
+    path: "/admin",
+    component: Layouts,
+    redirect: "/admin/certificates",
+    name: "Admin",
+    meta: {
+      title: "管理员",
+      elIcon: "UserFilled",
+      roles: ["ROLE_ADMIN"],
+      alwaysShow: true
+    },
+    children: [
+      {
+        path: "certificates",
+        component: () => import("@/pages/admin/certificates/index.vue"),
+        name: "AdminCertificates",
+        meta: {
+          title: "企业资质审核",
+          elIcon: "Document",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "audit-history",
+        component: () => import("@/pages/admin/audit-history/index.vue"),
+        name: "AdminAuditHistory",
+        meta: {
+          title: "审核历史",
+          elIcon: "Timer",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "stats",
+        component: () => import("@/pages/admin/stats/index.vue"),
+        name: "AdminStats",
+        meta: {
+          title: "统计报表",
+          elIcon: "PieChart",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      }
+    ]
   }
 ]
 

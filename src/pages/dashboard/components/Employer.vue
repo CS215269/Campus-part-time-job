@@ -11,7 +11,7 @@ const stats = ref({
 })
 
 interface Job {
-  jobId: string
+  id: string
   jobTitle: string
   employer?: string
   status?: "PUBLISHED" | "DRAFT"
@@ -130,7 +130,7 @@ onMounted(async () => {
             </div>
           </template>
           <div v-if="recentJobs.length > 0">
-            <div v-for="job in recentJobs" :key="job.jobId" class="job-item">
+            <div v-for="job in recentJobs" :key="job.id" class="job-item">
               <div class="job-title">
                 {{ job.jobTitle }}
               </div>
@@ -142,13 +142,13 @@ onMounted(async () => {
                 <span>{{ job.location }}</span>
               </div>
               <div class="job-actions">
-                <el-button v-if="job.status === 'DRAFT'" type="primary" size="small" @click="$router.push(`/jobs/edit/${job.jobId}`)">
+                <el-button v-if="job.status === 'DRAFT'" type="primary" size="small" @click="$router.push(`/jobs/edit/${job.id}`)">
                   发布
                 </el-button>
-                <el-button size="small" @click="$router.push(`/jobs/edit/${job.jobId}`)">
+                <el-button size="small" @click="$router.push(`/jobs/edit/${job.id}`)">
                   编辑
                 </el-button>
-                <el-button size="small" @click="$router.push(`/jobs/detail/${job.jobId}`)">
+                <el-button size="small" @click="$router.push(`/jobs/detail/${job.id}`)">
                   查看申请
                 </el-button>
               </div>

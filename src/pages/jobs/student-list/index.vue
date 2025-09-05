@@ -15,6 +15,8 @@ const queryParams = reactive({
   category: "",
   location: "",
   keyword: "",
+  minSalaryAmount: 0,
+  maxSalaryAmount: 0,
   page: 1,
   size: 10
 })
@@ -35,6 +37,13 @@ async function fetchJobList() {
         filteredData = filteredData.filter(job => job.location.includes(queryParams.location))
       }
 
+      if (queryParams.minSalaryAmount) {
+        filteredData = filteredData.filter(job => job.salaryAmount > queryParams.minSalaryAmount)
+        if (queryParams.maxSalaryAmount && queryParams.maxSalaryAmount < queryParams.minSalaryAmount) {
+          queryParams.maxSalaryAmount = queryParams.minSalaryAmount + 100
+        }
+        filteredData = filteredData.filter(job => job.salaryAmount < queryParams.maxSalaryAmount)
+      }
       if (queryParams.keyword) {
         filteredData = filteredData.filter(job =>
           job.jobTitle.includes(queryParams.keyword)
@@ -119,6 +128,27 @@ onMounted(() => {
             v-model="queryParams.location"
             placeholder="请输入工作地点"
             clearable
+            @keyup.enter="handleQuery"
+          />
+        </el-form-item>
+        <el-form-item label="薪资范围">
+          <el-input
+            v-model.number="queryParams.minSalaryAmount"
+            placeholder="最低薪资"
+            type="number"
+            min="0"
+            clearable
+            style="width: 100px;"
+            @keyup.enter="handleQuery"
+          />
+          <span class="mx-2">-</span>
+          <el-input
+            v-model.number="queryParams.maxSalaryAmount"
+            placeholder="最高薪资"
+            type="number"
+            :min="queryParams.minSalaryAmount"
+            clearable
+            style="width: 100px;"
             @keyup.enter="handleQuery"
           />
         </el-form-item>

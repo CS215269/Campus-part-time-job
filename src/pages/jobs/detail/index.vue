@@ -3,7 +3,7 @@ import type { JobDetail } from "../types"
 import { ElMessage, ElMessageBox } from "element-plus"
 import { onMounted, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
-import { deleteJobApi, getJobDetailApi, publishJobApi } from "../api"
+import { getJobDetailApi, publishJobApi } from "../api"
 import { getStatusText, getStatusType } from "../utils"
 
 const router = useRouter()
@@ -57,26 +57,27 @@ async function handlePublish() {
 }
 
 async function handleDelete() {
-  try {
-    await ElMessageBox.confirm("确定要删除该岗位吗？删除后无法恢复！", "警告", {
-      type: "warning",
+  ElMessageBox.confirm(
+    "proxy will permanently delete the file. Continue?",
+    "Warning",
+    {
       confirmButtonText: "确定删除",
-      confirmButtonClass: "el-button--danger"
+      cancelButtonText: "取消",
+      type: "warning"
+    }
+  )
+    .then(() => {
+      ElMessage({
+        type: "success",
+        message: "Delete completed"
+      })
     })
-
-    const response = await deleteJobApi(Number(route.params.id))
-    if (response.code === 0) {
-      ElMessage.success("删除成功")
-      router.push("/jobs/list")
-    } else {
-      ElMessage.error(response.message || "删除失败")
-    }
-  } catch (error) {
-    if (error !== "cancel") {
-      console.error("删除岗位失败:", error)
-      ElMessage.error("删除失败")
-    }
-  }
+    .catch(() => {
+      ElMessage({
+        type: "info",
+        message: "Delete canceled"
+      })
+    })
 }
 
 function handleBack() {

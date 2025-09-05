@@ -135,6 +135,14 @@ async function handleSubmit() {
   })
 }
 
+// 处理岗位性质变化的函数
+function handleNatureChange(value: boolean) {
+  // 如果选择校内兼职，强制设置为兼职
+  if (value) {
+    form.isFullTime = false
+  }
+}
+
 function handleCancel() {
   router.push("/jobs/list")
 }
@@ -234,7 +242,7 @@ onMounted(() => {
         </el-form-item>
 
         <el-form-item label="岗位性质">
-          <el-radio-group v-model="form.isSchoolInternal">
+          <el-radio-group v-model="form.isSchoolInternal" @change="handleNatureChange(form.isSchoolInternal)">
             <el-radio :label="true">
               校内兼职
             </el-radio>
@@ -244,7 +252,10 @@ onMounted(() => {
           </el-radio-group>
         </el-form-item>
 
-        <el-form-item label="工作类型">
+        <el-form-item
+          label="工作类型"
+          v-if="!form.isSchoolInternal"
+        >
           <el-radio-group v-model="form.isFullTime">
             <el-radio :label="true">
               全职

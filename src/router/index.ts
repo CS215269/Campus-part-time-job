@@ -181,6 +181,27 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: "/certificates",
+    name: "EmployerCertificates",
+    component: Layouts,
+    meta: {
+      title: "资质认证",
+      roles: ["ROLE_EMPLOYER"]
+    },
+    children: [
+      {
+        path: "certificates",
+        component: () => import("@/pages/profile/certificates/index.vue"),
+        name: "CertificatesIndex",
+        meta: {
+          title: "资质认证",
+          elIcon: "Document",
+          keepAlive: true
+        }
+      }
+    ]
+  },
+  {
     path: "/jobs",
     component: Layouts,
     redirect: "/jobs/list",

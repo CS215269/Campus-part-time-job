@@ -10,20 +10,49 @@ export function getCertificatesApi() {
 }
 
 /** 用人单位提交资质证书 */
-export function submitCertificateApi(data: Certificates.EmployerCertificateCreateRequest) {
+export function submitCertificateApi(
+  certificateName: string,
+  certificateType: string,
+  description?: string,
+  file?: File
+) {
+  const formData = new FormData()
+  if (file) {
+    formData.append("file", file)
+  }
+
   return request<Certificates.CertificateResponse>({
-    url: "employer/certificates",
+    url: `employer/certificates?certificateName`,
     method: "post",
-    data
+    data: formData,
+    params: { certificateName, certificateType, description },
+    headers: {
+      "Content-Type": "multipart/form-data"
+    }
   })
 }
 
 /** 用人单位更新资质证书 */
-export function updateCertificateApi(certificateId: number, data: Certificates.EmployerCertificateUpdateRequest) {
+export function updateCertificateApi(
+  certificateId: number,
+  certificateName: string,
+  certificateType: string,
+  description?: string,
+  file?: File
+) {
+  const formData = new FormData()
+  if (file) {
+    formData.append("file", file)
+  }
+
   return request<Certificates.CertificateResponse>({
-    url: `employer/certificates/${certificateId}`,
+    url: `employer/certificates/${certificateId}}`,
     method: "put",
-    data
+    data: formData,
+    params: { certificateName, certificateType, description },
+    headers: {
+      "Content-Type": "multipart/form-data"
+    }
   })
 }
 
@@ -54,7 +83,7 @@ export function getAuditStatusApi() {
 /** 管理员审核资质证书 */
 export function auditCertificateApi(certificateId: number, data: Certificates.CertificateAuditRequest) {
   return request<Certificates.CertificateResponse>({
-    url: `admins/certificates/${certificateId}/audit`,
+    url: `admin/audit/certificates/${certificateId}/audit`,
     method: "put",
     data
   })
@@ -67,8 +96,9 @@ export function batchAuditCertificatesApi(
   auditComment?: string
 ) {
   return request<Certificates.BatchAuditResponse>({
-    url: `admins/certificates/batch-audit?auditStatus=${auditStatus}${auditComment ? `&auditComment=${encodeURIComponent(auditComment)}` : ""}`,
+    url: `admin/audit/certificates/batch-audit`,
     method: "put",
+    params: { auditStatus, auditComment },
     data: certificateIds
   })
 }

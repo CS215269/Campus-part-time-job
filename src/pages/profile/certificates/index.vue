@@ -1,9 +1,17 @@
 <script lang="ts" setup>
+import type { UploadProps } from "element-plus"
 import type {
   AuditStatusResponseData,
-  Certificate,
-  EmployerCertificateCreateRequest
+  Certificate
 } from "@/common/apis/certificates/type"
+import {
+  Document,
+  Files,
+  InfoFilled,
+  Plus,
+  Refresh,
+  Upload
+} from "@element-plus/icons-vue"
 import { ElMessage, ElMessageBox } from "element-plus"
 import { onMounted, reactive, ref } from "vue"
 import {
@@ -25,10 +33,10 @@ const isEdit = ref(false)
 const currentCertificate = ref<Certificate | null>(null)
 
 // 表单数据
-const form = reactive<EmployerCertificateCreateRequest>({
+const form = reactive({
   certificateName: "",
   certificateType: "",
-  filePath: "",
+  file: null as File | null,
   description: ""
 })
 
@@ -102,7 +110,7 @@ function showAddDialog() {
   Object.assign(form, {
     certificateName: "",
     certificateType: "",
-    filePath: "",
+    file: null,
     description: ""
   })
   dialogVisible.value = true
@@ -115,7 +123,7 @@ function showEditDialog(certificate: Certificate) {
   Object.assign(form, {
     certificateName: certificate.certificateName,
     certificateType: certificate.certificateType,
-    filePath: certificate.filePath || "",
+    file: null,
     description: certificate.description || ""
   })
   dialogVisible.value = true
@@ -123,21 +131,37 @@ function showEditDialog(certificate: Certificate) {
 
 // 提交表单
 async function submitForm() {
-  if (!form.certificateName || !form.certificateType || !form.filePath) {
+  if (!form.certificateName || !form.certificateType) {
     ElMessage.warning("请填写必填字段")
+    return
+  }
+
+  if (!isEdit.value && !form.file) {
+    ElMessage.warning("请选择证书文件")
     return
   }
 
   try {
     if (isEdit.value && currentCertificate.value) {
       // 更新证书
-      const response = await updateCertificateApi(currentCertificate.value.id, form)
+      const response = await updateCertificateApi(
+        currentCertificate.value.id,
+        form.certificateName,
+        form.certificateType,
+        form.description,
+        form.file || undefined
+      )
       if (response.code === 0) {
         ElMessage.success("资质证书更新成功")
       }
     } else {
       // 新增证书
-      const response = await submitCertificateApi(form)
+      const response = await submitCertificateApi(
+        form.certificateName,
+        form.certificateType,
+        form.description,
+        form.file!
+      )
       if (response.code === 0) {
         ElMessage.success("资质证书提交成功")
       }
@@ -190,6 +214,60 @@ async function deleteCertificate(certificate: Certificate) {
 function openFile(filePath: string) {
   window.open(filePath, "_blank")
 }
+// 处理文件选择
+const handleFileChange: UploadProps["onChange"] = (uploadFile) => {
+  // 检查文件扩展名
+  const allowedExtensions = [".jpg", ".jpeg", ".png", ".pdf", ".doc", ".docx"]
+  const fileName = uploadFile.name.toLowerCase()
+  const hasValidExtension = allowedExtensions.some(ext => fileName.endsWith(ext))
+
+  // 验证文件大小 (10MB)
+  const maxSize = 10 * 1024 * 1024
+  if (uploadFile.size && uploadFile.size > maxSize) {
+    ElMessage.error("文件大小不能超过10MB")
+    return false
+  }
+
+  // 如果扩展名有效，直接通过
+  if (hasValidExtension) {
+    if (uploadFile.raw instanceof File) {
+      form.file = uploadFile.raw
+    }
+    return true
+  }
+
+  // 如果扩展名无效，再检查 MIME 类型（如果有的话）
+  const fileWithType = uploadFile as any
+  if (fileWithType.type) {
+    const allowedTypes = [
+      "image/jpeg",
+      "image/jpg",
+      "image/png",
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ]
+
+    if (!allowedTypes.includes(fileWithType.type)) {
+      ElMessage.error("只支持图片文件、PDF文件和Word文档 (jpg, jpeg, png, pdf, doc, docx)")
+      return false
+    }
+  }
+  if (uploadFile.raw instanceof File) {
+    form.file = uploadFile.raw
+  }
+  return true
+}
+
+// 处理文件上传
+/*
+function handleFileUpload(event: Event) {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (file) {
+    handleFileChange(file)
+  }
+} */
 
 // 页面加载时获取数据
 onMounted(() => {
@@ -362,10 +440,30 @@ onMounted(() => {
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="文件路径" required>
-          <el-input v-model="form.filePath" placeholder="请输入证书文件路径" />
-          <div class="form-help-text">
-            请上传证书文件到服务器并获取文件路径
+        <el-form-item label="证书文件" :required="!isEdit">
+          <el-upload
+            class="certificate-upload"
+            :auto-upload="false"
+            :show-file-list="true"
+            :limit="1"
+            accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
+            :on-change="handleFileChange"
+          >
+            <el-button type="primary">
+              <el-icon><Upload /></el-icon>
+              选择文件
+            </el-button>
+            <template #tip>
+              <div class="upload-tip">
+                支持图片文件、PDF文件和Word文档 (jpg, jpeg, png, pdf, doc, docx)，大小不超过10MB
+              </div>
+            </template>
+          </el-upload>
+          <div v-if="form.file" class="selected-file">
+            已选择文件: {{ form.file.name }}
+          </div>
+          <div v-if="isEdit" class="form-help-text">
+            编辑时文件为选填，不选择则保持原文件不变
           </div>
         </el-form-item>
         <el-form-item label="描述">
@@ -452,6 +550,32 @@ onMounted(() => {
     font-size: 12px;
     color: var(--el-text-color-secondary);
     margin-top: 5px;
+  }
+
+  .certificate-upload {
+    .el-upload {
+      width: 100%;
+    }
+
+    .el-upload-list {
+      margin-top: 10px;
+    }
+  }
+
+  .upload-tip {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  .selected-file {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: var(--el-fill-color-light);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--el-text-color-primary);
   }
 
   .dialog-footer {

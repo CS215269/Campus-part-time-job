@@ -23,8 +23,7 @@ const searchKeyword = ref("")
 // 表单数据
 const auditForm = reactive<CertificateAuditRequest>({
   auditStatus: "APPROVED",
-  auditComment: "",
-  revokeApproved: false
+  auditComment: ""
 })
 
 // 批量审核表单
@@ -113,8 +112,7 @@ function showAuditDialog(certificate: Certificate) {
   currentCertificate.value = certificate
   Object.assign(auditForm, {
     auditStatus: "APPROVED",
-    auditComment: "",
-    revokeApproved: false
+    auditComment: ""
   })
   dialogVisible.value = true
 }
@@ -197,8 +195,15 @@ function handleSelectionChange(selection: Certificate[]) {
 }
 
 // 查看证书文件
-function viewCertificate(filePath: string) {
-  window.open(filePath, "_blank")
+function viewCertificate(filePath?: string) {
+  if (!filePath) {
+    ElMessage.warning("无效的文件路径")
+    return
+  }
+  // @todo: 这里的baseUrl需要根据实际情况调整
+  const baseUrl = "http://localhost:8080"
+  const url = new URL(`${baseUrl}${filePath}`)
+  window.open(url, "_blank")
 }
 
 // 页面加载时获取数据
@@ -403,6 +408,11 @@ onMounted(() => {
           <span class="label">描述：</span>
           <span>{{ currentCertificate.description || '无' }}</span>
         </div>
+        <div class="info-item">
+          <el-button type="warning" @click="viewCertificate(currentCertificate.filePath)">
+            查看文件
+          </el-button>
+        </div>
       </div>
 
       <el-form :model="auditForm" label-width="100px" style="margin-top: 20px;">
@@ -424,12 +434,6 @@ onMounted(() => {
             :rows="3"
             placeholder="请输入审核意见（选填）"
           />
-        </el-form-item>
-
-        <el-form-item v-if="currentCertificate?.auditStatus === 'APPROVED'" label="撤销通过">
-          <el-checkbox v-model="auditForm.revokeApproved">
-            撤销已通过的证书
-          </el-checkbox>
         </el-form-item>
       </el-form>
 

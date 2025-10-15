@@ -36,6 +36,11 @@ export const RegisterRequestRoleEnum = {
   RoleAdmin: "ROLE_ADMIN"
 } as const
 
+export interface CaptchaData {
+  /** 验证码图片URL */
+  fileName: string
+}
+
 export interface RegisterResponseData {
   accessToken: string
   tokenType: "Bearer"
@@ -44,5 +49,7 @@ export interface RegisterResponseData {
   nickname: null
 
 }
+
+export type CaptchaResponseData = ApiResponseData<string>
 
 export type RegisterResponse = ApiResponseData<RegisterResponseData>

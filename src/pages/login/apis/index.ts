@@ -1,10 +1,10 @@
 import type * as Auth from "./type"
 import { request } from "@/http/axios"
 
-/** 获取登录验证码 */
+/** 获取图片验证码 */
 export function getCaptchaApi() {
   return request<Auth.CaptchaResponseData>({
-    url: "auth/captcha",
+    url: "auth/img-code",
     method: "get"
   })
 }

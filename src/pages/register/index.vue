@@ -4,7 +4,7 @@ import ThemeSwitch from "@@/components/ThemeSwitch/index.vue"
 import { Key, Loading, Lock, Picture, User } from "@element-plus/icons-vue"
 import { useRouter } from "vue-router"
 import { useSettingsStore } from "@/pinia/stores/settings"
-import { registerApi } from "./apis"
+import { getCaptchaApi, registerApi } from "./apis"
 import Owl from "./components/Owl.vue"
 import { useFocus } from "./composables/useFocus"
 
@@ -109,11 +109,15 @@ async function handleRegister() {
 /** 创建验证码 */
 function createCode() {
   // 清空已输入的验证码
-  registerFormData.code = ""
+  registerFormData.code = "it1knq"
   // 清空验证图片
   codeUrl.value = ""
   // 获取验证码图片
-  codeUrl.value = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiIGZpbGw9IiNmMGYwZjAiLz48dGV4dCB4PSI1MCIgeT0iMjUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzMzMzMzMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPi4uLjwvdGV4dD48L3N2Zz4="
+  getCaptchaApi().then((res) => {
+    codeUrl.value = res.data
+  }).catch(() => {
+    codeUrl.value = ""
+  })
 }
 
 /** 返回登录 */

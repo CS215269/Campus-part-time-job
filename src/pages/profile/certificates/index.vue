@@ -210,9 +210,22 @@ async function deleteCertificate(certificate: Certificate) {
   }
 }
 
-// 打开文件
-function openFile(filePath: string) {
-  window.open(filePath, "_blank")
+/**
+ *
+ * @param relativePath 相对路径或完整URL
+ */
+function openFile(relativePath: string) {
+  // 如果已经是完整URL则直接返回
+  if (relativePath.startsWith("http")) {
+    const url = new URL(relativePath)
+    window.open(url.toString(), "_blank")
+  }
+
+  // 否则构建完整URL
+  // @todo: 这里的baseUrl需要根据实际情况调整
+  const baseUrl = "http://localhost:8080"
+  const url = new URL(`${baseUrl}${relativePath}`)
+  window.open(url.toString(), "_blank")
 }
 // 处理文件选择
 const handleFileChange: UploadProps["onChange"] = (uploadFile) => {
@@ -381,7 +394,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column prop="auditComment" label="审核意见" />
         <el-table-column prop="description" label="描述" show-overflow-tooltip />
-        <el-table-column label="操作" width="200">
+        <el-table-column label="操作" min-width="300">
           <template #default="{ row }">
             <el-button
               v-if="row.auditStatus !== 'APPROVED'"

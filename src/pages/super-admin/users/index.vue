@@ -45,8 +45,9 @@ const editingUser = ref<User | null>(null)
 function roleTagType(role: string): "success" | "primary" | "danger" | "info" {
   const typeMap: Record<string, "success" | "primary" | "danger" | "info"> = {
     ROLE_STUDENT: "success",
-    ROLE_EMPLOYER: "primary",
-    ROLE_ADMIN: "danger"
+    ROLE_EMPLOYER: "danger",
+    ROLE_ADMIN: "primary",
+    ROLE_SUPERADMIN: "info"
   }
   return typeMap[role] || "info"
 }
@@ -55,7 +56,8 @@ function roleLabel(role: string) {
   const labelMap: Record<string, string> = {
     ROLE_STUDENT: "学生",
     ROLE_EMPLOYER: "企业",
-    ROLE_ADMIN: "管理员"
+    ROLE_ADMIN: "管理员",
+    ROLE_SUPERADMIN: "超级管理员"
   }
   return labelMap[role] || role
 }
@@ -228,6 +230,7 @@ onMounted(() => {
             <el-option label="学生" value="ROLE_STUDENT" />
             <el-option label="企业" value="ROLE_EMPLOYER" />
             <el-option label="管理员" value="ROLE_ADMIN" />
+            <el-option label="超级管理员" value="ROLE_SUPERADMIN" />
           </el-select>
 
           <el-button type="primary" @click="resetForm" style="margin-left: 10px;">
@@ -264,16 +267,16 @@ onMounted(() => {
         style="width: 100%"
       >
         <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" min-width="150" />
-        <el-table-column prop="nickname" label="昵称" min-width="150" />
-        <el-table-column prop="role" label="角色" width="100">
+        <el-table-column prop="username" label="用户名" min-width="120" />
+        <el-table-column prop="nickname" label="昵称" min-width="120" />
+        <el-table-column prop="role" label="角色" width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="roleTagType(row.role)">
               {{ roleLabel(row.role) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="enabled" label="状态" width="80">
+        <el-table-column prop="enabled" label="状态" width="80" align="center">
           <template #default="{ row }">
             <el-tag :type="row.enabled ? 'success' : 'danger'">
               {{ row.enabled ? '启用' : '禁用' }}

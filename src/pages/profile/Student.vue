@@ -33,7 +33,7 @@ const verificationData = ref<RealNameVerificationResponse | null>(null)
 const formData = reactive<StudentProfileRequestData>({
   fullName: "",
   gender: "男",
-  age: "",
+  age: 0,
   major: "",
   className: "",
   phoneNumber: ""
@@ -42,7 +42,7 @@ const formData = reactive<StudentProfileRequestData>({
 const originalData = reactive<StudentProfileRequestData>({
   fullName: "",
   gender: "男",
-  age: "",
+  age: 0,
   major: "",
   className: "",
   phoneNumber: ""
@@ -57,7 +57,15 @@ const rules: FormRules = {
     { required: true, message: "请选择性别", trigger: "change" }
   ],
   age: [
-    { required: true, message: "请输入年龄", trigger: "blur" }
+    { required: true, message: "请输入年龄", trigger: "blur" },
+    { type: "number", message: "年龄必须是数字", trigger: "blur" },
+    { validator: (rule, value, callback) => {
+      if (value < 8 || value > 60) {
+        callback(new Error("年龄必须在8-60岁之间"))
+      } else {
+        callback()
+      }
+    }, trigger: "blur" }
   ],
   major: [
     { required: true, message: "请输入专业名称", trigger: "blur" }
@@ -89,7 +97,7 @@ async function loadProfile() {
         Object.assign(formData, {
           fullName: profile.fullName || "",
           gender: profile.gender || "男",
-          age: profile.age || "",
+          age: profile.age || 0,
           major: profile.major || "",
           className: profile.className || "",
           phoneNumber: profile.phoneNumber || ""
@@ -128,7 +136,7 @@ async function handleSave() {
 
     const requestData = {
       ...formData,
-      age: formData.age.toString()
+      age: formData.age
     }
 
     let response
@@ -264,6 +272,7 @@ onMounted(() => {
                   :max="60"
                   placeholder="请输入年龄"
                   controls-position="right"
+                  :precision="0"
                 />
               </el-form-item>
 

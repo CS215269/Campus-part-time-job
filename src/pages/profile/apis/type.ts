@@ -55,7 +55,7 @@ export interface StudentProfileRequestData {
   /** 学生性别 */
   gender: string
   /** 学生年龄 */
-  age: string
+  age: number
   /** 学生专业 */
   major: string
   /** 学生班级 */
@@ -91,7 +91,7 @@ export interface StudentProfileResponse {
   /** 学生性别 */
   gender?: string
   /** 学生年龄 */
-  age?: string
+  age?: number
   /** 学生专业 */
   major?: string
   /** 学生班级 */

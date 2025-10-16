@@ -358,6 +358,75 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         }
       }
     ]
+  },
+  {
+    path: "/super-admin",
+    component: Layouts,
+    redirect: "/super-admin/dashboard",
+    name: "SuperAdmin",
+    meta: {
+      title: "超级管理员",
+      elIcon: "Setting",
+      roles: ["ROLE_ADMIN"],
+      alwaysShow: true
+    },
+    children: [
+      {
+        path: "dashboard",
+        component: () => import("@/pages/super-admin/dashboard/index.vue"),
+        name: "SuperAdminDashboard",
+        meta: {
+          title: "系统概览",
+          elIcon: "DataLine",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "users",
+        component: () => import("@/pages/super-admin/users/index.vue"),
+        name: "SuperAdminUsers",
+        meta: {
+          title: "用户管理",
+          elIcon: "User",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "students",
+        component: () => import("@/pages/super-admin/students/index.vue"),
+        name: "SuperAdminStudents",
+        meta: {
+          title: "学生管理",
+          elIcon: "School",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "employers",
+        component: () => import("@/pages/super-admin/employers/index.vue"),
+        name: "SuperAdminEmployers",
+        meta: {
+          title: "企业管理",
+          elIcon: "OfficeBuilding",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      },
+      {
+        path: "admins",
+        component: () => import("@/pages/super-admin/admins/index.vue"),
+        name: "SuperAdminAdmins",
+        meta: {
+          title: "管理员管理",
+          elIcon: "UserFilled",
+          roles: ["ROLE_ADMIN"],
+          keepAlive: true
+        }
+      }
+    ]
   }
 ]
 

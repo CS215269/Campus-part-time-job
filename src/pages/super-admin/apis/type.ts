@@ -122,8 +122,8 @@ export interface AdminCreateRequest {
   username: string
   password: string
   name: string
-  email: string
-  phone?: string
+  email?: string
+  phone: string
   remarks?: string
 }
 

@@ -145,19 +145,19 @@ async function submitForm() {
     return
   }
 
-  if (!adminForm.email.trim()) {
-    ElMessage.warning("请输入邮箱")
+  if (!adminForm.phone.trim()) {
+    ElMessage.warning("请输入手机号")
     return
   }
 
   // 简单的邮箱格式验证
   const emailRegex = /^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]+$/
-  if (!emailRegex.test(adminForm.email)) {
+  if (adminForm.email && !emailRegex.test(adminForm.email)) {
     ElMessage.warning("请输入有效的邮箱地址")
     return
   }
 
-  // 手机号格式验证（如果提供了手机号）
+  // 手机号格式验证
   if (adminForm.phone && !/^1[3-9]\d{9}$/.test(adminForm.phone)) {
     ElMessage.warning("请输入有效的手机号码")
     return
@@ -379,12 +379,12 @@ onMounted(() => {
           <el-input v-model="adminForm.name" placeholder="请输入管理员姓名" />
         </el-form-item>
 
-        <el-form-item label="邮箱" required>
-          <el-input v-model="adminForm.email" placeholder="请输入邮箱" />
+        <el-form-item label="手机号" required>
+          <el-input v-model="adminForm.phone" placeholder="请输入手机号" />
         </el-form-item>
 
-        <el-form-item label="手机号">
-          <el-input v-model="adminForm.phone" placeholder="请输入手机号（选填）" />
+        <el-form-item label="邮箱">
+          <el-input v-model="adminForm.email" placeholder="请输入邮箱" />
         </el-form-item>
 
         <el-form-item label="备注">

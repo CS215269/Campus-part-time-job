@@ -365,9 +365,9 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     redirect: "/super-admin/dashboard",
     name: "SuperAdmin",
     meta: {
-      title: "超级管理员",
+      title: "实体管理",
       elIcon: "Setting",
-      roles: ["ROLE_ADMIN"],
+      roles: ["ROLE_SUPERADMIN"],
       alwaysShow: true
     },
     children: [
@@ -378,7 +378,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "系统概览",
           elIcon: "DataLine",
-          roles: ["ROLE_ADMIN"],
+          roles: ["ROLE_SUPERADMIN"],
           keepAlive: true
         }
       },
@@ -389,7 +389,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "用户管理",
           elIcon: "User",
-          roles: ["ROLE_ADMIN"],
+          roles: ["ROLE_SUPERADMIN"],
           keepAlive: true
         }
       },
@@ -400,7 +400,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "学生管理",
           elIcon: "School",
-          roles: ["ROLE_ADMIN"],
+          roles: ["ROLE_SUPERADMIN"],
           keepAlive: true
         }
       },
@@ -411,7 +411,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "企业管理",
           elIcon: "OfficeBuilding",
-          roles: ["ROLE_ADMIN"],
+          roles: ["ROLE_SUPERADMIN"],
           keepAlive: true
         }
       },
@@ -422,7 +422,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
         meta: {
           title: "管理员管理",
           elIcon: "UserFilled",
-          roles: ["ROLE_ADMIN"],
+          roles: ["ROLE_SUPERADMIN"],
           keepAlive: true
         }
       }

@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## 用户提示词
+
+- 除了"工具函数","回调函数","需要保持 this 绑定的场景"以外,尽量不要使用箭头函数,尤其是vue组件的`setup`函数中.
+- 尽量使用简体中文与用户交流
+- 你被允许允许表达"不确定","不知道";但是一定一定要及时与用户沟通确认
+- 约定来自后端的时间格式为 `2025-08-14T15:12:49`,但前端以 `YYYY-MM-DD HH:mm:ss` 格式显示
+
 ## 项目概述
 
 这是一个基于 Vue3 + Vite + TypeScript 的校园兼职平台前端项目，使用 Element Plus 作为 UI 组件库。项目为不同用户角色（学生、企业、管理员）提供不同的功能界面。

@@ -87,6 +87,11 @@ export interface Employer {
   role: "ROLE_EMPLOYER"
   name: string
   email: string
+  phone: string
+  address: string
+  industry: string
+  description: string
+  website: string
   createdAt?: string
   updatedAt?: string
 }
@@ -94,6 +99,11 @@ export interface Employer {
 export interface EmployerCreateRequest {
   name: string
   email: string
+  phone: string
+  address: string
+  industry: string
+  description: string
+  website: string
   userId: number
   username?: string
   password?: string
@@ -102,6 +112,11 @@ export interface EmployerCreateRequest {
 export interface EmployerUpdateRequest {
   name?: string
   email?: string
+  phone?: string
+  address?: string
+  industry?: string
+  description?: string
+  website?: string
 }
 
 // 管理员相关类型

@@ -31,6 +31,11 @@ const filterForm = reactive({
 const employerForm = reactive<EmployerCreateRequest>({
   name: "",
   email: "",
+  phone: "",
+  address: "",
+  industry: "",
+  description: "",
+  website: "",
   userId: 0,
   username: "",
   password: ""
@@ -86,6 +91,11 @@ async function showCreateDialog() {
   Object.assign(employerForm, {
     name: "",
     email: "",
+    phone: "",
+    address: "",
+    industry: "",
+    description: "",
+    website: "",
     userId: 0,
     username: "",
     password: ""
@@ -100,6 +110,11 @@ function showEditDialog(employer: Employer) {
   Object.assign(employerForm, {
     name: employer.name,
     email: employer.email,
+    phone: employer.phone,
+    address: employer.address,
+    industry: employer.industry,
+    description: employer.description,
+    website: employer.website,
     userId: employer.userId
   })
   // 编辑时不需要用户名和密码
@@ -128,6 +143,26 @@ async function submitForm() {
     return
   }
 
+  if (!employerForm.phone.trim()) {
+    ElMessage.warning("请输入企业电话")
+    return
+  }
+
+  if (!employerForm.address.trim()) {
+    ElMessage.warning("请输入企业地址")
+    return
+  }
+
+  if (!employerForm.industry.trim()) {
+    ElMessage.warning("请输入所属行业")
+    return
+  }
+
+  if (!employerForm.description.trim()) {
+    ElMessage.warning("请输入企业简介")
+    return
+  }
+
   try {
     let response
     if (dialogType.value === "create") {
@@ -135,7 +170,12 @@ async function submitForm() {
     } else if (editingEmployer.value) {
       const updateData: EmployerUpdateRequest = {
         name: employerForm.name,
-        email: employerForm.email
+        email: employerForm.email,
+        phone: employerForm.phone,
+        address: employerForm.address,
+        industry: employerForm.industry,
+        description: employerForm.description,
+        website: employerForm.website
       }
       response = await updateEmployerApi(editingEmployer.value.id, updateData)
     }
@@ -264,6 +304,10 @@ onMounted(() => {
         <el-table-column prop="username" label="用户名" min-width="150" />
         <el-table-column prop="name" label="企业名称" min-width="200" />
         <el-table-column prop="email" label="邮箱" min-width="200" />
+        <el-table-column prop="phone" label="电话" min-width="150" />
+        <el-table-column prop="address" label="地址" min-width="200" />
+        <el-table-column prop="industry" label="所属行业" min-width="150" />
+        <el-table-column prop="website" label="网站" min-width="200" />
         <el-table-column prop="createdAt" label="创建时间" width="180" />
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
@@ -340,6 +384,31 @@ onMounted(() => {
 
         <el-form-item label="企业邮箱" required>
           <el-input v-model="employerForm.email" placeholder="请输入企业邮箱" />
+        </el-form-item>
+
+        <el-form-item label="企业电话" required>
+          <el-input v-model="employerForm.phone" placeholder="请输入企业电话" />
+        </el-form-item>
+
+        <el-form-item label="企业地址" required>
+          <el-input v-model="employerForm.address" placeholder="请输入企业地址" />
+        </el-form-item>
+
+        <el-form-item label="所属行业" required>
+          <el-input v-model="employerForm.industry" placeholder="请输入所属行业" />
+        </el-form-item>
+
+        <el-form-item label="企业简介" required>
+          <el-input
+            v-model="employerForm.description"
+            type="textarea"
+            :rows="4"
+            placeholder="请输入企业简介"
+          />
+        </el-form-item>
+
+        <el-form-item label="官方网站">
+          <el-input v-model="employerForm.website" placeholder="请输入官方网站URL" />
         </el-form-item>
       </el-form>
 

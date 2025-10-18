@@ -54,6 +54,13 @@ export const constantRoutes: RouteRecordRaw[] = [
     }
   },
   {
+    path: "/welcome",
+    component: () => import("@/pages/welcome/index.vue"),
+    meta: {
+      hidden: true
+    }
+  },
+  {
     path: "/",
     component: Layouts,
     redirect: "/dashboard",

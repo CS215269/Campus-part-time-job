@@ -20,17 +20,58 @@ export function registerNavigationGuard(router: Router) {
     NProgress.start()
     const userStore = useUserStore()
     const permissionStore = usePermissionStore()
+
     // 如果没有登录
     if (!getToken()) {
+      console.log("没有登录,to.path:", to.path)
+
+      // 如果访问根路径，重定向到欢迎页面
+      if (to.path === "/dashboard") {
+        return "/welcome"
+      }
       // 如果在免登录的白名单中，则直接进入
       if (isWhiteList(to)) return true
       // 其他没有访问权限的页面将被重定向到登录页面
       return LOGIN_PATH
     }
+
     // 如果已经登录，并准备进入 Login 页面，则重定向到主页
     if (to.path === LOGIN_PATH) return "/"
+
+    // 如果访问的是根路径，根据角色重定向
+    if (to.path === "/") {
+      // 如果用户已经获得其权限角色，直接进行角色判断
+      if (userStore.roles.length !== 0) {
+        const hasRole = (role: string) => userStore.roles.includes(role)
+        const isStudent = hasRole("Student") || hasRole("ROLE_STUDENT") || hasRole("STUDENT")
+        const isEmployer = hasRole("Employer") || hasRole("ROLE_EMPLOYER") || hasRole("EMPLOYER")
+        const isAdmin = hasRole("Admin") || hasRole("ROLE_ADMIN") || hasRole("ADMIN") || hasRole("ROLE_SUPERADMIN")
+
+        if (isStudent) {
+          return "/welcome"
+        } else if (isEmployer || isAdmin) {
+          return "/dashboard"
+        } else {
+          return "/dashboard"
+        }
+      }
+    }
+
     // 如果用户已经获得其权限角色
-    if (userStore.roles.length !== 0) return true
+    if (userStore.roles.length !== 0) {
+      // 检查访问权限的规则
+      const hasRole = (role: string) => userStore.roles.includes(role)
+      const isEmployer = hasRole("Employer") || hasRole("ROLE_EMPLOYER") || hasRole("EMPLOYER")
+      const isAdmin = hasRole("Admin") || hasRole("ROLE_ADMIN") || hasRole("ADMIN") || hasRole("ROLE_SUPERADMIN")
+
+      // 企业用户和管理员不能访问欢迎页面
+      if (to.path === "/welcome" && (isEmployer || isAdmin)) {
+        return "/dashboard"
+      }
+
+      return true
+    }
+
     // 否则要重新获取权限角色
     try {
       await userStore.getInfo()

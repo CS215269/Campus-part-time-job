@@ -120,9 +120,6 @@ onMounted(() => {
         <h1 class="welcome-title">
           欢迎来到校园兼职平台
         </h1>
-        <p class="welcome-subtitle">
-          发现优质兼职机会，开启您的职业发展之旅
-        </p>
 
         <!-- 如果未登录，显示登录/注册按钮 -->
         <div v-if="!isLoggedIn" class="auth-buttons">
@@ -132,13 +129,6 @@ onMounted(() => {
           <el-button size="large" @click="goToRegister">
             注册账号
           </el-button>
-        </div>
-
-        <!-- 如果已登录，显示欢迎信息 -->
-        <div v-else class="user-welcome">
-          <p class="welcome-message">
-            欢迎回来！您可以浏览兼职岗位并投递简历
-          </p>
         </div>
       </div>
     </div>
@@ -296,12 +286,6 @@ onMounted(() => {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.welcome-subtitle {
-  font-size: 1.2rem;
-  margin-bottom: 30px;
-  opacity: 0.9;
-}
-
 .auth-buttons {
   display: flex;
   gap: 16px;
@@ -363,10 +347,6 @@ onMounted(() => {
 @media (max-width: 768px) {
   .welcome-title {
     font-size: 2rem;
-  }
-
-  .welcome-subtitle {
-    font-size: 1rem;
   }
 
   .auth-buttons {

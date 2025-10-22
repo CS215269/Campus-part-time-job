@@ -168,8 +168,6 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <!-- 不能将类型“string”分配给类型“EpPropMergeType<StringConstructor, "info" | "success" | "warning" | "danger" | "primary", unknown> | undefined”。ts-plugin(2322) -->
-        <!-- index.d.ts(5111, 14): 所需类型来自属性 "type"，在此处的 "Partial<{ readonly round: boolean; readonly type: EpPropMergeType<StringConstructor, "info" | "success" | "warning" | "danger" | "primary", unknown>; readonly effect: EpPropMergeType<...>; readonly closable: boolean; readonly disableTransitions: boolean; readonly hit: boolean; }> & Omit<...> & Record<...>" 类型上声明该属性 -->
         <el-table-column prop="createdAt" label="创建时间" width="160" />
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">

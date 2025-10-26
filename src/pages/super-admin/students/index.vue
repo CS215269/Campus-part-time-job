@@ -2,6 +2,7 @@
 import type { Student, StudentCreateRequest, StudentUpdateRequest } from "@/pages/super-admin/apis/type"
 import { ElMessage, ElMessageBox } from "element-plus"
 import { onMounted, reactive, ref } from "vue"
+import { formatDateTime } from "@/common/utils/datetime"
 import {
   createStudentApi,
   deleteStudentApi,
@@ -327,7 +328,11 @@ onMounted(() => {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createdAt" label="创建时间" width="180" />
+        <el-table-column label="创建时间" width="180">
+          <template #default="{ row }">
+            {{ formatDateTime(row.createdAt) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
             <el-button

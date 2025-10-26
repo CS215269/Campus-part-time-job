@@ -75,8 +75,8 @@ export interface EmployerProfileRequestData {
   address: string
   /** 所属行业 */
   industry: string
-  /** 企业简介 */
-  description: string
+  /** 企业介绍 */
+  introduction: string
   /** 官方网站 */
   website: string
 }
@@ -117,8 +117,8 @@ export interface EmployerProfileResponse {
   address?: string
   /** 所属行业 */
   industry?: string
-  /** 企业简介 */
-  description?: string
+  /** 企业介绍 */
+  introduction?: string
   /** 官方网站 */
   website?: string
   /** 是否已完善信息 */

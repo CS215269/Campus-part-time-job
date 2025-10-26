@@ -29,7 +29,7 @@ const formData = reactive<EmployerProfileRequestData>({
   phone: "",
   address: "",
   industry: "",
-  description: "",
+  introduction: "",
   website: ""
 })
 
@@ -39,7 +39,7 @@ const originalData = reactive<EmployerProfileRequestData>({
   phone: "",
   address: "",
   industry: "",
-  description: "",
+  introduction: "",
   website: ""
 })
 
@@ -84,7 +84,7 @@ async function loadProfile() {
           phone: profile.phone || "",
           address: profile.address || "",
           industry: profile.industry || "",
-          description: profile.description || "",
+          introduction: profile.introduction || "",
           website: profile.website || ""
         })
         Object.assign(originalData, formData)
@@ -226,12 +226,12 @@ onMounted(() => {
                 </el-select>
               </el-form-item>
 
-              <el-form-item label="企业简介" prop="description">
+              <el-form-item label="企业介绍" prop="introduction">
                 <el-input
-                  v-model="formData.description"
+                  v-model="formData.introduction"
                   type="textarea"
                   :rows="3"
-                  placeholder="请输入企业简介"
+                  placeholder="请输入企业介绍"
                   maxlength="500"
                   show-word-limit
                 />

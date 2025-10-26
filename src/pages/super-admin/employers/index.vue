@@ -2,6 +2,7 @@
 import type { Employer, EmployerCreateRequest, EmployerUpdateRequest } from "@/pages/super-admin/apis/type"
 import { ElMessage, ElMessageBox } from "element-plus"
 import { onMounted, reactive, ref } from "vue"
+import { formatDateTime } from "@/common/utils/datetime"
 import {
   createEmployerApi,
   deleteEmployerApi,
@@ -34,7 +35,7 @@ const employerForm = reactive<EmployerCreateRequest>({
   phone: "",
   address: "",
   industry: "",
-  description: "",
+  introduction: "",
   website: "",
   userId: 0,
   username: "",
@@ -94,7 +95,7 @@ async function showCreateDialog() {
     phone: "",
     address: "",
     industry: "",
-    description: "",
+    introduction: "",
     website: "",
     userId: 0,
     username: "",
@@ -113,7 +114,7 @@ function showEditDialog(employer: Employer) {
     phone: employer.phone,
     address: employer.address,
     industry: employer.industry,
-    description: employer.description,
+    introduction: employer.introduction,
     website: employer.website,
     userId: employer.userId
   })
@@ -158,8 +159,8 @@ async function submitForm() {
     return
   }
 
-  if (!employerForm.description.trim()) {
-    ElMessage.warning("请输入企业简介")
+  if (!employerForm.introduction.trim()) {
+    ElMessage.warning("请输入企业介绍")
     return
   }
 
@@ -174,7 +175,7 @@ async function submitForm() {
         phone: employerForm.phone,
         address: employerForm.address,
         industry: employerForm.industry,
-        description: employerForm.description,
+        introduction: employerForm.introduction,
         website: employerForm.website
       }
       response = await updateEmployerApi(editingEmployer.value.id, updateData)
@@ -308,7 +309,11 @@ onMounted(() => {
         <el-table-column prop="address" label="地址" min-width="200" />
         <el-table-column prop="industry" label="所属行业" min-width="150" />
         <el-table-column prop="website" label="网站" min-width="200" />
-        <el-table-column prop="createdAt" label="创建时间" width="180" />
+        <el-table-column label="创建时间" width="180">
+          <template #default="{ row }">
+            {{ formatDateTime(row.createdAt) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
             <el-button
@@ -398,12 +403,12 @@ onMounted(() => {
           <el-input v-model="employerForm.industry" placeholder="请输入所属行业" />
         </el-form-item>
 
-        <el-form-item label="企业简介" required>
+        <el-form-item label="企业介绍" required>
           <el-input
-            v-model="employerForm.description"
+            v-model="employerForm.introduction"
             type="textarea"
             :rows="4"
-            placeholder="请输入企业简介"
+            placeholder="请输入企业介绍"
           />
         </el-form-item>
 

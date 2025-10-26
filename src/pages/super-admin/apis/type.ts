@@ -90,7 +90,7 @@ export interface Employer {
   phone: string
   address: string
   industry: string
-  description: string
+  introduction: string
   website: string
   createdAt?: string
   updatedAt?: string
@@ -102,7 +102,7 @@ export interface EmployerCreateRequest {
   phone: string
   address: string
   industry: string
-  description: string
+  introduction: string
   website: string
   userId: number
   username?: string
@@ -115,7 +115,7 @@ export interface EmployerUpdateRequest {
   phone?: string
   address?: string
   industry?: string
-  description?: string
+  introduction?: string
   website?: string
 }
 

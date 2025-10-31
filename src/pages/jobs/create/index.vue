@@ -272,7 +272,7 @@ onMounted(() => {
             type="datetime"
             placeholder="请选择申请截止时间"
             format="YYYY-MM-DD HH:mm:ss"
-            value-format="YYYY-MM-DD HH:mm:ss"
+            value-format="YYYY-MM-DDTHH:mm:ss"
             style="width: 100%;"
           />
         </el-form-item>

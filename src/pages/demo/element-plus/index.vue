@@ -29,7 +29,7 @@ const formRef = useTemplateRef("formRef")
 const formData = ref<CreateOrUpdateTableRequestData>(cloneDeep(DEFAULT_FORM_DATA))
 
 const formRules: FormRules<CreateOrUpdateTableRequestData> = {
-  username: [{ required: true, trigger: "blur", message: "请输入用户名" }],
+  username: [{ required: true, trigger: "blur", message: "请输入账号" }],
   password: [{ required: true, trigger: "blur", message: "请输入密码" }]
 }
 
@@ -130,7 +130,7 @@ watch([() => paginationData.currentPage, () => paginationData.pageSize], getTabl
     />
     <el-card v-loading="loading" shadow="never" class="search-wrapper">
       <el-form ref="searchFormRef" :inline="true" :model="searchData">
-        <el-form-item prop="username" label="用户名">
+        <el-form-item prop="username" label="账号">
           <el-input v-model="searchData.username" placeholder="请输入" />
         </el-form-item>
         <el-form-item prop="phone" label="手机号">
@@ -168,7 +168,7 @@ watch([() => paginationData.currentPage, () => paginationData.pageSize], getTabl
       <div class="table-wrapper">
         <el-table :data="tableData">
           <el-table-column type="selection" width="50" align="center" />
-          <el-table-column prop="username" label="用户名" align="center" />
+          <el-table-column prop="username" label="账号" align="center" />
           <el-table-column prop="roles" label="角色" align="center">
             <template #default="scope">
               <el-tag v-if="scope.row.roles === 'admin'" type="primary" effect="plain" disable-transitions>
@@ -225,7 +225,7 @@ watch([() => paginationData.currentPage, () => paginationData.pageSize], getTabl
       @closed="resetForm"
     >
       <el-form ref="formRef" :model="formData" :rules="formRules" label-width="100px" label-position="left">
-        <el-form-item prop="username" label="用户名">
+        <el-form-item prop="username" label="账号">
           <el-input v-model="formData.username" placeholder="请输入" />
         </el-form-item>
         <el-form-item v-if="formData.id === undefined" prop="password" label="密码">

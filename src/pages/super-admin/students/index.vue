@@ -172,7 +172,7 @@ async function submitForm() {
     if (createAccountMode.value === "create") {
       if (studentForm.username && studentForm.password) {
         if (!studentForm.username.trim() || !studentForm.password.trim()) {
-          ElMessage.warning("请输入用户名和密码")
+          ElMessage.warning("请输入账号和密码")
           return
         }
         if (studentForm.password !== confirmPassword.value) {
@@ -365,7 +365,7 @@ onMounted(() => {
         style="width: 100%"
       >
         <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" min-width="150" />
+        <el-table-column prop="username" label="账号" min-width="150" />
         <el-table-column prop="fullName" label="姓名" min-width="120" />
         <el-table-column prop="gender" label="性别" width="80">
           <template #default="{ row }">
@@ -388,6 +388,11 @@ onMounted(() => {
         <el-table-column label="创建时间" width="180">
           <template #default="{ row }">
             {{ formatDateTime(row.createdAt) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="修改时间" width="180">
+          <template #default="{ row }">
+            {{ formatDateTime(row.updatedAt) }}
           </template>
         </el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
@@ -461,8 +466,8 @@ onMounted(() => {
 
         <!-- 创建新账号 -->
         <template v-if="dialogType === 'create' && createAccountMode === 'create'">
-          <el-form-item label="用户名" required>
-            <el-input v-model="studentForm.username" placeholder="请输入登录用户名" />
+          <el-form-item label="账号" required>
+            <el-input v-model="studentForm.username" placeholder="请输入登录账号" />
           </el-form-item>
 
           <el-form-item label="密码" required>

@@ -5,7 +5,7 @@
  */
 export interface RegisterRequest {
   /**
-   * 用户名（学生为学号，管理员为手机号，企业为自定义账号）
+   * 账号（学生为学号，管理员为手机号，企业为自定义账号）
    * @type {string}
    * @memberof RegisterRequest
    */

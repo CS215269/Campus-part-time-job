@@ -47,8 +47,8 @@ const registerFormData = reactive({
 /** 注册表单校验规则 */
 const registerFormRules: FormRules = {
   username: [
-    { required: true, message: "请输入用户名", trigger: "blur" },
-    { min: 6, message: "用户名至少6位字符", trigger: "blur" }
+    { required: true, message: "请输入账号", trigger: "blur" },
+    { min: 6, message: "账号至少6位字符", trigger: "blur" }
   ],
   password: [
     { required: true, message: "请输入密码", trigger: "blur" },
@@ -105,7 +105,7 @@ const registerFormRules: FormRules = {
 
 /** 角色选择按钮配置 */
 const roleButtons = [
-  { label: "用户", value: "ROLE_STUDENT", icon: "👤" },
+  { label: "学生", value: "ROLE_STUDENT", icon: "👨‍🎓" },
   { label: "企业", value: "ROLE_EMPLOYER", icon: "🏢" }
 ]
 
@@ -167,7 +167,7 @@ async function handleRegister() {
         // 根据错误类型显示不同的错误信息
         let errorMessage = res.message || "注册失败"
         if (res.code === 409) {
-          errorMessage = "用户名已存在"
+          errorMessage = "账号已存在"
         } else if (res.code === 400) {
           if (res.message?.includes("Role cannot be empty")) {
             errorMessage = "角色不能为空"
@@ -236,7 +236,7 @@ createCode()
             <el-form-item prop="username">
               <el-input
                 v-model.trim="registerFormData.username"
-                placeholder="用户名（学号/手机号/企业账号）"
+                placeholder="账号（学号/手机号/企业账号）"
                 type="text"
                 tabindex="1"
                 :prefix-icon="User"
@@ -352,7 +352,7 @@ createCode()
             <!-- 学生角色个人信息 -->
             <template v-if="registerFormData.role === 'ROLE_STUDENT'">
               <div class="form-section-header">
-                <h4>学生个人信息（可选）</h4>
+                <h4>学生个人信息</h4>
                 <span class="form-section-subtitle">可以以后再完善</span>
               </div>
               <el-form-item prop="studentName">

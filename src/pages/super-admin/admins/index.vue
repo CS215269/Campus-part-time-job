@@ -122,7 +122,7 @@ function showEditDialog(admin: Admin) {
     phone: admin.phone,
     remarks: admin.remarks
   })
-  // 编辑时不显示用户名和密码
+  // 编辑时不显示账号和密码
   adminForm.username = ""
   adminForm.password = ""
   dialogVisible.value = true
@@ -132,7 +132,7 @@ function showEditDialog(admin: Admin) {
 async function submitForm() {
   // 表单验证
   if (dialogType.value === "create" && !adminForm.username.trim()) {
-    ElMessage.warning("请输入用户名")
+    ElMessage.warning("请输入账号")
     return
   }
 
@@ -305,7 +305,7 @@ onMounted(() => {
         style="width: 100%"
       >
         <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" min-width="150" />
+        <el-table-column prop="username" label="账号" min-width="150" />
         <el-table-column prop="name" label="姓名" min-width="120" />
         <el-table-column prop="email" label="邮箱" min-width="200" />
         <el-table-column prop="phone" label="手机号" width="140" />
@@ -367,8 +367,8 @@ onMounted(() => {
       width="600px"
     >
       <el-form :model="adminForm" label-width="100px">
-        <el-form-item v-if="dialogType === 'create'" label="用户名" required>
-          <el-input v-model="adminForm.username" placeholder="请输入登录用户名" />
+        <el-form-item v-if="dialogType === 'create'" label="账号" required>
+          <el-input v-model="adminForm.username" placeholder="请输入登录账号" />
         </el-form-item>
 
         <el-form-item v-if="dialogType === 'create'" label="密码" required>

@@ -125,7 +125,7 @@ function showEditDialog(employer: Employer) {
     website: employer.website,
     userId: employer.userId
   })
-  // 编辑时不需要用户名和密码
+  // 编辑时不需要账号和密码
   delete employerForm.username
   delete employerForm.password
   dialogVisible.value = true
@@ -180,7 +180,7 @@ async function submitForm() {
     if (createAccountMode.value === "create") {
       if (employerForm.username && employerForm.password) {
         if (!employerForm.username.trim() || !employerForm.password.trim()) {
-          ElMessage.warning("请输入用户名和密码")
+          ElMessage.warning("请输入账号和密码")
           return
         }
         if (employerForm.password !== confirmPassword.value) {
@@ -360,7 +360,7 @@ onMounted(() => {
         style="width: 100%"
       >
         <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" min-width="150" />
+        <el-table-column prop="username" label="账号" min-width="150" />
         <el-table-column prop="name" label="企业名称" min-width="200" />
         <el-table-column prop="email" label="邮箱" min-width="200" />
         <el-table-column prop="phone" label="电话" min-width="150" />
@@ -370,6 +370,11 @@ onMounted(() => {
         <el-table-column label="创建时间" width="180">
           <template #default="{ row }">
             {{ formatDateTime(row.createdAt) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="修改时间" width="180">
+          <template #default="{ row }">
+            {{ formatDateTime(row.updatedAt) }}
           </template>
         </el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
@@ -443,8 +448,8 @@ onMounted(() => {
 
         <!-- 创建新账号 -->
         <template v-if="dialogType === 'create' && createAccountMode === 'create'">
-          <el-form-item label="用户名" required>
-            <el-input v-model="employerForm.username" placeholder="请输入登录用户名" />
+          <el-form-item label="账号" required>
+            <el-input v-model="employerForm.username" placeholder="请输入登录账号" />
           </el-form-item>
 
           <el-form-item label="密码" required>

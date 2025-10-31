@@ -67,7 +67,7 @@ export interface StudentCreateRequest {
   phoneNumber: string
   isVerified?: boolean
   userId?: number // 可选：关联现有用户ID
-  username?: string // 可选：直接创建用户名
+  username?: string // 可选：直接创建账号
   password?: string // 可选：直接创建用户密码
 }
 

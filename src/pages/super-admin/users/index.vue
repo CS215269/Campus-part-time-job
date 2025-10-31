@@ -118,7 +118,7 @@ function showEditDialog(user: User) {
 async function submitForm() {
   // 表单验证
   if (!userForm.username.trim()) {
-    ElMessage.warning("请输入用户名")
+    ElMessage.warning("请输入账号")
     return
   }
 
@@ -217,7 +217,7 @@ onMounted(() => {
         <div class="filter-left">
           <el-input
             v-model="filterForm.username"
-            placeholder="搜索用户名"
+            placeholder="搜索账号"
             style="width: 200px;"
             clearable
             @keyup.enter="resetForm"
@@ -268,7 +268,7 @@ onMounted(() => {
         style="width: 100%"
       >
         <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" min-width="120" />
+        <el-table-column prop="username" label="账号" min-width="120" />
         <el-table-column prop="nickname" label="昵称" min-width="120" />
         <el-table-column prop="role" label="角色" width="100" align="center">
           <template #default="{ row }">
@@ -287,6 +287,11 @@ onMounted(() => {
         <el-table-column label="创建时间" width="180">
           <template #default="{ row }">
             {{ formatDateTime(row.createdAt) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间" width="180">
+          <template #default="{ row }">
+            {{ formatDateTime(row.updatedAt) }}
           </template>
         </el-table-column>
         <el-table-column label="操作" width="180" fixed="right">
@@ -334,8 +339,8 @@ onMounted(() => {
       width="500px"
     >
       <el-form :model="userForm" label-width="100px">
-        <el-form-item label="用户名" required>
-          <el-input v-model="userForm.username" placeholder="请输入用户名" />
+        <el-form-item label="账号" required>
+          <el-input v-model="userForm.username" placeholder="请输入账号" />
         </el-form-item>
 
         <el-form-item v-if="dialogType === 'create'" label="密码" required>

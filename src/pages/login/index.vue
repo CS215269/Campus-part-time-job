@@ -36,7 +36,7 @@ const loginFormData: LoginRequestData = reactive({
 /** 登录表单校验规则 */
 const loginFormRules: FormRules = {
   username: [
-    { required: true, message: "请输入用户名", trigger: "blur" }
+    { required: true, message: "请输入账号", trigger: "blur" }
   ],
   password: [
     { required: true, message: "请输入密码", trigger: "blur" },
@@ -81,6 +81,10 @@ function createCode() {
   })
 }
 
+function goToRegister() {
+  router.push("/register")
+}
+
 // 初始化验证码
 createCode()
 </script>
@@ -98,7 +102,7 @@ createCode()
           <el-form-item prop="username">
             <el-input
               v-model.trim="loginFormData.username"
-              placeholder="用户名"
+              placeholder="账号"
               type="text"
               tabindex="1"
               :prefix-icon="User"
@@ -152,7 +156,7 @@ createCode()
         </el-form>
         <!-- <p>还没有账号?请先<a href="/register">注册</a></p> -->
         <el-text size="large">
-          还没有账号?请先<el-link underline="always" type="primary">
+          还没有账号?请先 <el-link underline="always" type="primary" @click.prevent="goToRegister">
             注册
           </el-link>
         </el-text>

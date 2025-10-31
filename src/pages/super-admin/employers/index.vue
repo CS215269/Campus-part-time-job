@@ -5,6 +5,7 @@ import { onMounted, reactive, ref } from "vue"
 import { formatDateTime } from "@/common/utils/datetime"
 import {
   createEmployerApi,
+  createUserApi,
   deleteEmployerApi,
   getEmployersApi,
   getUsersApi,
@@ -41,6 +42,10 @@ const employerForm = reactive<EmployerCreateRequest>({
   username: "",
   password: ""
 })
+
+// 账号创建模式
+const createAccountMode = ref<"select" | "create">("select")
+const confirmPassword = ref("")
 
 const editingEmployer = ref<Employer | null>(null)
 
@@ -89,6 +94,8 @@ async function fetchUsers() {
 async function showCreateDialog() {
   await fetchUsers()
   dialogType.value = "create"
+  createAccountMode.value = "select"
+  confirmPassword.value = ""
   Object.assign(employerForm, {
     name: "",
     email: "",
@@ -97,7 +104,7 @@ async function showCreateDialog() {
     industry: "",
     introduction: "",
     website: "",
-    userId: 0,
+    userId: undefined,
     username: "",
     password: ""
   })
@@ -164,10 +171,61 @@ async function submitForm() {
     return
   }
 
+  // 创建模式验证
+  if (dialogType.value === "create") {
+    if (createAccountMode.value === "select" && !employerForm.userId) {
+      ElMessage.warning("请选择关联用户")
+      return
+    }
+    if (createAccountMode.value === "create") {
+      if (employerForm.username && employerForm.password) {
+        if (!employerForm.username.trim() || !employerForm.password.trim()) {
+          ElMessage.warning("请输入用户名和密码")
+          return
+        }
+        if (employerForm.password !== confirmPassword.value) {
+          ElMessage.warning("两次输入的密码不一致")
+          return
+        }
+      }
+    }
+  }
+
   try {
     let response
     if (dialogType.value === "create") {
-      response = await createEmployerApi(employerForm)
+      if (createAccountMode.value === "create" && employerForm.username && employerForm.password) {
+        // 创建新模式：先创建用户，再创建企业
+        const userResponse = await createUserApi({
+          username: employerForm.username,
+          password: employerForm.password,
+          role: "ROLE_EMPLOYER",
+          nickname: employerForm.name
+        })
+
+        if (userResponse.code === 0) {
+          // 创建企业记录，关联新创建的用户
+          const employerData = {
+            ...employerForm,
+            userId: userResponse.data.id
+          }
+          delete employerData.username
+          delete employerData.password
+
+          response = await createEmployerApi(employerData)
+
+          if (response.code === 0) {
+            ElMessage.success("企业创建成功（已创建新账号）")
+          } else {
+            ElMessage.error(response.message || "企业创建失败")
+          }
+        } else {
+          ElMessage.error(userResponse.message || "创建用户失败")
+        }
+      } else {
+        // 选择模式：直接关联现有用户
+        response = await createEmployerApi(employerForm)
+      }
     } else if (editingEmployer.value) {
       const updateData: EmployerUpdateRequest = {
         name: employerForm.name,
@@ -356,10 +414,23 @@ onMounted(() => {
     <el-dialog
       :title="dialogType === 'create' ? '创建企业' : '编辑企业'"
       v-model="dialogVisible"
-      width="600px"
+      width="700px"
     >
-      <el-form :model="employerForm" label-width="120px">
-        <el-form-item v-if="dialogType === 'create'" label="关联用户" required>
+      <el-form :model="employerForm" label-width="100px">
+        <!-- 创建模式选择 -->
+        <el-form-item v-if="dialogType === 'create'" label="账号方式">
+          <el-radio-group v-model="createAccountMode">
+            <el-radio label="select">
+              关联现有用户
+            </el-radio>
+            <el-radio label="create">
+              创建新账号
+            </el-radio>
+          </el-radio-group>
+        </el-form-item>
+
+        <!-- 关联现有用户 -->
+        <el-form-item v-if="dialogType === 'create' && createAccountMode === 'select'" label="关联用户" required>
           <el-select v-model="employerForm.userId" placeholder="请选择关联用户" style="width: 100%;">
             <el-option
               v-for="user in users"
@@ -370,18 +441,30 @@ onMounted(() => {
           </el-select>
         </el-form-item>
 
-        <el-form-item v-if="dialogType === 'create'" label="用户名" required>
-          <el-input v-model="employerForm.username" placeholder="请输入登录用户名" />
-        </el-form-item>
+        <!-- 创建新账号 -->
+        <template v-if="dialogType === 'create' && createAccountMode === 'create'">
+          <el-form-item label="用户名" required>
+            <el-input v-model="employerForm.username" placeholder="请输入登录用户名" />
+          </el-form-item>
 
-        <el-form-item v-if="dialogType === 'create'" label="密码" required>
-          <el-input
-            v-model="employerForm.password"
-            type="password"
-            placeholder="请输入密码"
-            show-password
-          />
-        </el-form-item>
+          <el-form-item label="密码" required>
+            <el-input
+              v-model="employerForm.password"
+              type="password"
+              placeholder="请输入登录密码"
+              show-password
+            />
+          </el-form-item>
+
+          <el-form-item label="确认密码" required>
+            <el-input
+              v-model="confirmPassword"
+              type="password"
+              placeholder="请再次输入密码"
+              show-password
+            />
+          </el-form-item>
+        </template>
 
         <el-form-item label="企业名称" required>
           <el-input v-model="employerForm.name" placeholder="请输入企业名称" />

@@ -5,6 +5,7 @@ import { onMounted, reactive, ref } from "vue"
 import { formatDateTime } from "@/common/utils/datetime"
 import {
   createStudentApi,
+  createUserApi,
   deleteStudentApi,
   getStudentsApi,
   getUsersApi,
@@ -38,8 +39,14 @@ const studentForm = reactive<StudentCreateRequest>({
   className: "",
   phoneNumber: "",
   isVerified: false,
-  userId: 0
+  userId: undefined,
+  username: "",
+  password: ""
 })
+
+// 账号创建模式
+const createAccountMode = ref<"select" | "create">("select")
+const confirmPassword = ref("")
 
 const editingStudent = ref<Student | null>(null)
 
@@ -99,6 +106,8 @@ async function fetchUsers() {
 async function showCreateDialog() {
   await fetchUsers()
   dialogType.value = "create"
+  createAccountMode.value = "select"
+  confirmPassword.value = ""
   Object.assign(studentForm, {
     fullName: "",
     gender: "男",
@@ -107,7 +116,9 @@ async function showCreateDialog() {
     className: "",
     phoneNumber: "",
     isVerified: false,
-    userId: 0
+    userId: undefined,
+    username: "",
+    password: ""
   })
   dialogVisible.value = true
 }
@@ -152,15 +163,61 @@ async function submitForm() {
     return
   }
 
-  if (dialogType.value === "create" && !studentForm.userId) {
-    ElMessage.warning("请选择关联用户")
-    return
+  // 创建模式验证
+  if (dialogType.value === "create") {
+    if (createAccountMode.value === "select" && !studentForm.userId) {
+      ElMessage.warning("请选择关联用户")
+      return
+    }
+    if (createAccountMode.value === "create") {
+      if (studentForm.username && studentForm.password) {
+        if (!studentForm.username.trim() || !studentForm.password.trim()) {
+          ElMessage.warning("请输入用户名和密码")
+          return
+        }
+        if (studentForm.password !== confirmPassword.value) {
+          ElMessage.warning("两次输入的密码不一致")
+          return
+        }
+      }
+    }
   }
 
   try {
     let response
     if (dialogType.value === "create") {
-      response = await createStudentApi(studentForm)
+      if (createAccountMode.value === "create" && studentForm.username && studentForm.password) {
+        // 创建新模式：先创建用户，再创建学生
+        const userResponse = await createUserApi({
+          username: studentForm.username,
+          password: studentForm.password,
+          role: "ROLE_STUDENT",
+          nickname: studentForm.fullName
+        })
+
+        if (userResponse.code === 0) {
+          // 创建学生记录，关联新创建的用户
+          const studentData = {
+            ...studentForm,
+            userId: userResponse.data.id
+          }
+          delete studentData.username
+          delete studentData.password
+
+          response = await createStudentApi(studentData)
+
+          if (response.code === 0) {
+            ElMessage.success("学生创建成功（已创建新账号）")
+          } else {
+            ElMessage.error(response.message || "学生创建失败")
+          }
+        } else {
+          ElMessage.error(userResponse.message || "创建用户失败")
+        }
+      } else {
+        // 选择模式：直接关联现有用户
+        response = await createStudentApi(studentForm)
+      }
     } else if (editingStudent.value) {
       const updateData: StudentUpdateRequest = {
         fullName: studentForm.fullName,
@@ -375,10 +432,23 @@ onMounted(() => {
     <el-dialog
       :title="dialogType === 'create' ? '创建学生' : '编辑学生'"
       v-model="dialogVisible"
-      width="600px"
+      width="700px"
     >
       <el-form :model="studentForm" label-width="100px">
-        <el-form-item v-if="dialogType === 'create'" label="关联用户" required>
+        <!-- 创建模式选择 -->
+        <el-form-item v-if="dialogType === 'create'" label="账号方式">
+          <el-radio-group v-model="createAccountMode">
+            <el-radio label="select">
+              关联现有用户
+            </el-radio>
+            <el-radio label="create">
+              创建新账号
+            </el-radio>
+          </el-radio-group>
+        </el-form-item>
+
+        <!-- 关联现有用户 -->
+        <el-form-item v-if="dialogType === 'create' && createAccountMode === 'select'" label="关联用户" required>
           <el-select v-model="studentForm.userId" placeholder="请选择关联用户" style="width: 100%;">
             <el-option
               v-for="user in users"
@@ -389,6 +459,32 @@ onMounted(() => {
           </el-select>
         </el-form-item>
 
+        <!-- 创建新账号 -->
+        <template v-if="dialogType === 'create' && createAccountMode === 'create'">
+          <el-form-item label="用户名" required>
+            <el-input v-model="studentForm.username" placeholder="请输入登录用户名" />
+          </el-form-item>
+
+          <el-form-item label="密码" required>
+            <el-input
+              v-model="studentForm.password"
+              type="password"
+              placeholder="请输入登录密码"
+              show-password
+            />
+          </el-form-item>
+
+          <el-form-item label="确认密码" required>
+            <el-input
+              v-model="confirmPassword"
+              type="password"
+              placeholder="请再次输入密码"
+              show-password
+            />
+          </el-form-item>
+        </template>
+
+        <!-- 基本信息 -->
         <el-form-item label="姓名" required>
           <el-input v-model="studentForm.fullName" placeholder="请输入学生姓名" />
         </el-form-item>

@@ -1,5 +1,7 @@
-import { getCurrentUserApi } from "@@/apis/users"
-import { setToken as _setToken, getToken, removeToken } from "@@/utils/cache/cookies"
+import { defineStore } from "pinia"
+import { computed, ref } from "vue"
+import { getCurrentUserApi } from "@/common/apis/users"
+import { setToken as _setToken, getToken, removeToken } from "@/common/utils/cache/cookies"
 import { pinia } from "@/pinia"
 import { resetRouter } from "@/router"
 import { routerConfig } from "@/router/config"
@@ -13,9 +15,18 @@ export const useUserStore = defineStore("user", () => {
 
   const username = ref<string>("")
 
+  const userId = ref<number>(0)
+
+  const userNickname = ref<string>("")
+
+  const userRole = ref<string>("")
+
   const tagsViewStore = useTagsViewStore()
 
   const settingsStore = useSettingsStore()
+
+  // 是否已登录
+  const isLoggedIn = computed(() => !!token.value)
 
   // 设置 Token
   const setToken = (value: string) => {
@@ -27,6 +38,9 @@ export const useUserStore = defineStore("user", () => {
   const getInfo = async () => {
     const { data } = await getCurrentUserApi()
     username.value = data.username
+    userId.value = data.id
+    userNickname.value = data.nickname
+    userRole.value = data.role
     // 验证返回的 roles 是否为一个非空数组，否则塞入一个没有任何作用的默认角色，防止路由守卫逻辑进入无限循环
     roles.value = data.roles?.length > 0 ? data.roles : routerConfig.defaultRoles
   }
@@ -45,6 +59,9 @@ export const useUserStore = defineStore("user", () => {
     removeToken()
     token.value = ""
     roles.value = []
+    userId.value = 0
+    userNickname.value = ""
+    userRole.value = ""
     resetRouter()
     resetTagsView()
   }
@@ -54,6 +71,9 @@ export const useUserStore = defineStore("user", () => {
     removeToken()
     token.value = ""
     roles.value = []
+    userId.value = 0
+    userNickname.value = ""
+    userRole.value = ""
   }
 
   // 重置 Visited Views 和 Cached Views
@@ -64,7 +84,20 @@ export const useUserStore = defineStore("user", () => {
     }
   }
 
-  return { token, roles, username, setToken, getInfo, changeRoles, logout, resetToken }
+  return {
+    token,
+    roles,
+    username,
+    userId,
+    userNickname,
+    userRole,
+    isLoggedIn,
+    setToken,
+    getInfo,
+    changeRoles,
+    logout,
+    resetToken
+  }
 })
 
 /**

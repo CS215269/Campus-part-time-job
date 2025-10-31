@@ -3,6 +3,7 @@ import type { JobDetail } from "../types"
 import { ElMessage, ElMessageBox } from "element-plus"
 import { onMounted, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
+import Comments from "@/common/components/Comments"
 import { getJobDetailApi, publishJobApi } from "../api"
 import { getStatusText, getStatusType } from "../utils"
 
@@ -184,6 +185,11 @@ onMounted(() => {
               已发布
             </el-descriptions-item>
           </el-descriptions>
+        </div>
+
+        <!-- 评论功能 -->
+        <div v-if="jobDetail.status === 'PUBLISHED'" class="detail-section">
+          <Comments :job-id="Number(route.params.id)" />
         </div>
       </div>
     </el-card>

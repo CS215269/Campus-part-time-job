@@ -26,3 +26,10 @@ yarn.lock
 openapi-generator-cli.jar
 get-api-by-openapi-generator-cli.bat
 api-doc/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

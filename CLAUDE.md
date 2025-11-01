@@ -8,6 +8,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 尽量使用简体中文与用户交流
 - 你被允许允许表达"不确定","不知道";但是一定一定要及时与用户沟通确认
 - 约定来自后端的时间格式为 `2025-08-14T15:12:49`,但前端以 `YYYY-MM-DD HH:mm:ss` 格式显示
+- ESLint 默认启用`sort-destructure-keys`
+
+推荐使用封装好了的`axios`请求,形如:
+
+```ts
+import type * as Auth from "./type"
+import { request } from "@/http/axios"
+
+/** 获取登录验证码 */
+export function getCaptchaApi() {
+  return request<Auth.CaptchaResponseData>({
+    url: "auth/captcha",
+    method: "get"
+  })
+}
+/** 登录并返回 Token */
+export function loginApi(data: Auth.LoginRequestData) {
+  return request<Auth.LoginResponseData>({
+    url: "auth/login",
+    method: "post",
+    data
+  })
+}
+```
 
 ## 项目概述
 
@@ -58,37 +82,6 @@ pnpm preview
 - **OpenAPI Generator** 自动生成 API 客户端
 
 ### 目录结构说明
-
-#### `src/api-client/`
-
-通过 OpenAPI Generator 自动生成的 API 客户端代码，包含：
-
-- `api.ts` - 主要 API 接口定义
-- `configuration.ts` - API 配置
-- `docs/` - API 文档
-- 但是更推荐使用封装好了的`axios`请求,形如:
-
-```ts
-import type * as Auth from "./type"
-import { request } from "@/http/axios"
-
-/** 获取登录验证码 */
-export function getCaptchaApi() {
-  return request<Auth.CaptchaResponseData>({
-    url: "auth/captcha",
-    method: "get"
-  })
-}
-
-/** 登录并返回 Token */
-export function loginApi(data: Auth.LoginRequestData) {
-  return request<Auth.LoginResponseData>({
-    url: "auth/login",
-    method: "post",
-    data
-  })
-}
-```
 
 #### `src/common/`
 
@@ -219,3 +212,7 @@ export function loginApi(data: Auth.LoginRequestData) {
 
 - 构建结果：`dist/` 目录
 - 支持静态部署
+
+```
+
+```

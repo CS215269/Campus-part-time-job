@@ -181,6 +181,7 @@ onMounted(() => {
                   v-model="formData.name"
                   placeholder="请输入企业名称"
                   :prefix-icon="OfficeBuilding"
+                  data-testid="employer-profile-name"
                 />
               </el-form-item>
 
@@ -189,6 +190,7 @@ onMounted(() => {
                   v-model="formData.email"
                   placeholder="请输入企业邮箱"
                   :prefix-icon="Message"
+                  data-testid="employer-profile-email"
                 />
               </el-form-item>
 
@@ -198,6 +200,7 @@ onMounted(() => {
                   placeholder="请输入联系电话"
                   maxlength="11"
                   :prefix-icon="Phone"
+                  data-testid="employer-profile-phone"
                 />
               </el-form-item>
 
@@ -206,6 +209,7 @@ onMounted(() => {
                   v-model="formData.address"
                   placeholder="请输入企业地址"
                   :prefix-icon="Location"
+                  data-testid="employer-profile-address"
                 />
               </el-form-item>
 
@@ -214,15 +218,16 @@ onMounted(() => {
                   v-model="formData.industry"
                   placeholder="请选择所属行业"
                   style="width: 160px;"
+                  data-testid="employer-profile-industry"
                 >
-                  <el-option label="互联网/IT" value="internet" />
-                  <el-option label="教育/培训" value="education" />
-                  <el-option label="金融/银行" value="finance" />
-                  <el-option label="医疗/健康" value="medical" />
-                  <el-option label="零售/电商" value="retail" />
-                  <el-option label="制造/工业" value="manufacturing" />
-                  <el-option label="服务/餐饮" value="service" />
-                  <el-option label="其他" value="other" />
+                  <el-option label="互联网/IT" value="internet" data-testid="employer-profile-industry-internet" />
+                  <el-option label="教育/培训" value="education" data-testid="employer-profile-industry-education" />
+                  <el-option label="金融/银行" value="finance" data-testid="employer-profile-industry-finance" />
+                  <el-option label="医疗/健康" value="medical" data-testid="employer-profile-industry-medical" />
+                  <el-option label="零售/电商" value="retail" data-testid="employer-profile-industry-retail" />
+                  <el-option label="制造/工业" value="manufacturing" data-testid="employer-profile-industry-manufacturing" />
+                  <el-option label="服务/餐饮" value="service" data-testid="employer-profile-industry-service" />
+                  <el-option label="其他" value="other" data-testid="employer-profile-industry-other" />
                 </el-select>
               </el-form-item>
 
@@ -234,6 +239,7 @@ onMounted(() => {
                   placeholder="请输入企业介绍"
                   maxlength="500"
                   show-word-limit
+                  data-testid="employer-profile-introduction"
                 />
               </el-form-item>
 
@@ -242,6 +248,7 @@ onMounted(() => {
                   v-model="formData.website"
                   placeholder="请输入官方网站（可选）"
                   :prefix-icon="Briefcase"
+                  data-testid="employer-profile-website"
                 />
               </el-form-item>
             </el-form>
@@ -295,11 +302,12 @@ onMounted(() => {
           @click="handleEdit"
           size="large"
           :icon="Edit"
+          data-testid="employer-profile-edit-btn"
         >
           {{ hasProfile ? '编辑信息' : '完善信息' }}
         </el-button>
         <template v-else>
-          <el-button @click="handleCancel" size="large" :icon="Close">
+          <el-button @click="handleCancel" size="large" :icon="Close" data-testid="employer-profile-cancel-btn">
             取消
           </el-button>
           <el-button
@@ -308,6 +316,7 @@ onMounted(() => {
             :loading="saving"
             size="large"
             :icon="Check"
+            data-testid="employer-profile-save-btn"
           >
             {{ hasProfile ? '保存' : '创建' }}
           </el-button>

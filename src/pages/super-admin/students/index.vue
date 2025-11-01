@@ -313,6 +313,7 @@ onMounted(() => {
             style="width: 200px;"
             clearable
             @keyup.enter="resetForm"
+            data-testid="super-admin-students-search-name"
           >
             <template #prefix>
               <el-icon><Search /></el-icon>
@@ -325,24 +326,25 @@ onMounted(() => {
             style="width: 200px; margin-left: 10px;"
             clearable
             @keyup.enter="resetForm"
+            data-testid="super-admin-students-search-major"
           >
             <template #prefix>
               <el-icon><Search /></el-icon>
             </template>
           </el-input>
 
-          <el-button type="primary" @click="resetForm" style="margin-left: 10px;">
+          <el-button type="primary" @click="resetForm" style="margin-left: 10px;" data-testid="super-admin-students-search-btn">
             <el-icon><Search /></el-icon>
             搜索
           </el-button>
         </div>
 
         <div class="filter-right">
-          <el-button type="success" @click="showCreateDialog">
+          <el-button type="success" @click="showCreateDialog" data-testid="super-admin-students-create-btn">
             <el-icon><Plus /></el-icon>
             创建学生
           </el-button>
-          <el-button @click="fetchStudents">
+          <el-button @click="fetchStudents" data-testid="super-admin-students-refresh-btn">
             <el-icon><Refresh /></el-icon>
             刷新
           </el-button>
@@ -401,6 +403,7 @@ onMounted(() => {
               type="primary"
               size="small"
               @click="showEditDialog(row)"
+              :data-testid="`super-admin-students-edit-${row.id}`"
             >
               编辑
             </el-button>
@@ -408,6 +411,7 @@ onMounted(() => {
               type="danger"
               size="small"
               @click="deleteStudent(row)"
+              :data-testid="`super-admin-students-delete-${row.id}`"
             >
               删除
             </el-button>
@@ -429,6 +433,7 @@ onMounted(() => {
           layout="total, sizes, prev, pager, next, jumper"
           @size-change="handleSizeChange"
           @current-change="handlePageChange"
+          data-testid="super-admin-students-pagination"
         />
       </div>
     </el-card>
@@ -443,10 +448,10 @@ onMounted(() => {
         <!-- 创建模式选择 -->
         <el-form-item v-if="dialogType === 'create'" label="账号方式">
           <el-radio-group v-model="createAccountMode">
-            <el-radio label="select">
+            <el-radio label="select" data-testid="super-admin-students-mode-select">
               关联现有用户
             </el-radio>
-            <el-radio label="create">
+            <el-radio label="create" data-testid="super-admin-students-mode-create">
               创建新账号
             </el-radio>
           </el-radio-group>
@@ -454,12 +459,13 @@ onMounted(() => {
 
         <!-- 关联现有用户 -->
         <el-form-item v-if="dialogType === 'create' && createAccountMode === 'select'" label="关联用户" required>
-          <el-select v-model="studentForm.userId" placeholder="请选择关联用户" style="width: 100%;">
+          <el-select v-model="studentForm.userId" placeholder="请选择关联用户" style="width: 100%;" data-testid="super-admin-students-select-user">
             <el-option
               v-for="user in users"
               :key="user.id"
               :label="`${user.username} (${user.nickname || '无昵称'})`"
               :value="user.id"
+              :data-testid="`super-admin-students-user-option-${user.id}`"
             />
           </el-select>
         </el-form-item>
@@ -467,7 +473,7 @@ onMounted(() => {
         <!-- 创建新账号 -->
         <template v-if="dialogType === 'create' && createAccountMode === 'create'">
           <el-form-item label="账号" required>
-            <el-input v-model="studentForm.username" placeholder="请输入登录账号" />
+            <el-input v-model="studentForm.username" placeholder="请输入登录账号" data-testid="super-admin-students-username" />
           </el-form-item>
 
           <el-form-item label="密码" required>
@@ -476,6 +482,7 @@ onMounted(() => {
               type="password"
               placeholder="请输入登录密码"
               show-password
+              data-testid="super-admin-students-password"
             />
           </el-form-item>
 
@@ -485,40 +492,41 @@ onMounted(() => {
               type="password"
               placeholder="请再次输入密码"
               show-password
+              data-testid="super-admin-students-confirm-password"
             />
           </el-form-item>
         </template>
 
         <!-- 基本信息 -->
         <el-form-item label="姓名" required>
-          <el-input v-model="studentForm.fullName" placeholder="请输入学生姓名" />
+          <el-input v-model="studentForm.fullName" placeholder="请输入学生姓名" data-testid="super-admin-students-fullname" />
         </el-form-item>
 
         <el-form-item label="性别" required>
           <el-radio-group v-model="studentForm.gender">
-            <el-radio label="男">
+            <el-radio label="男" data-testid="super-admin-students-gender-male">
               男
             </el-radio>
-            <el-radio label="女">
+            <el-radio label="女" data-testid="super-admin-students-gender-female">
               女
             </el-radio>
           </el-radio-group>
         </el-form-item>
 
         <el-form-item label="年龄" required>
-          <el-input-number v-model="studentForm.age" :min="16" :max="100" style="width: 100%;" />
+          <el-input-number v-model="studentForm.age" :min="16" :max="100" style="width: 100%;" data-testid="super-admin-students-age" />
         </el-form-item>
 
         <el-form-item label="专业" required>
-          <el-input v-model="studentForm.major" placeholder="请输入专业" />
+          <el-input v-model="studentForm.major" placeholder="请输入专业" data-testid="super-admin-students-major" />
         </el-form-item>
 
         <el-form-item label="班级" required>
-          <el-input v-model="studentForm.className" placeholder="请输入班级" />
+          <el-input v-model="studentForm.className" placeholder="请输入班级" data-testid="super-admin-students-classname" />
         </el-form-item>
 
         <el-form-item label="手机号" required>
-          <el-input v-model="studentForm.phoneNumber" placeholder="请输入手机号" />
+          <el-input v-model="studentForm.phoneNumber" placeholder="请输入手机号" data-testid="super-admin-students-phone" />
         </el-form-item>
 
         <el-form-item label="实名认证">
@@ -526,16 +534,17 @@ onMounted(() => {
             v-model="studentForm.isVerified"
             active-text="已认证"
             inactive-text="未认证"
+            data-testid="super-admin-students-verified"
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="dialogVisible = false">
+          <el-button @click="dialogVisible = false" data-testid="super-admin-students-dialog-cancel">
             取消
           </el-button>
-          <el-button type="primary" @click="submitForm">
+          <el-button type="primary" @click="submitForm" data-testid="super-admin-students-dialog-submit">
             确认
           </el-button>
         </div>

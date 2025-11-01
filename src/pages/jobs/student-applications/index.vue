@@ -142,20 +142,21 @@ onMounted(() => {
     <el-card class="filter-container">
       <el-form :inline="true" :model="queryParams" class="demo-form-inline">
         <el-form-item label="申请状态">
-          <el-select v-model="queryParams.status" placeholder="请选择状态" clearable @change="handleQuery" style="width: 160px;">
+          <el-select v-model="queryParams.status" placeholder="请选择状态" clearable @change="handleQuery" style="width: 160px;" data-testid="student-applications-status-filter">
             <el-option
               v-for="option in statusOptions"
               :key="option.value"
               :label="option.label"
               :value="option.value"
+              :data-testid="`student-applications-status-option-${option.value}`"
             />
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handleQuery">
+          <el-button type="primary" @click="handleQuery" data-testid="student-applications-query-btn">
             查询
           </el-button>
-          <el-button @click="resetQuery">
+          <el-button @click="resetQuery" data-testid="student-applications-reset-btn">
             重置
           </el-button>
         </el-form-item>
@@ -220,6 +221,7 @@ onMounted(() => {
               link
               type="danger"
               @click="handleWithdraw(row)"
+              :data-testid="`student-applications-withdraw-${row.id}`"
             >
               撤回
             </el-button>
@@ -237,6 +239,7 @@ onMounted(() => {
           layout="total, sizes, prev, pager, next, jumper"
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
+          data-testid="student-applications-pagination"
         />
       </div>
 

@@ -124,13 +124,13 @@ onMounted(async () => {
           <template #header>
             <div class="card-header">
               <span>我的岗位</span>
-              <el-button type="primary" size="small" @click="$router.push('/jobs/create')">
+              <el-button type="primary" size="small" data-testid="employer-create-job" @click="$router.push('/jobs/create')">
                 发布新岗位
               </el-button>
             </div>
           </template>
           <div v-if="recentJobs.length > 0">
-            <div v-for="job in recentJobs" :key="job.id" class="job-item">
+            <div v-for="job in recentJobs" :key="job.id" class="job-item" :data-testid="`employer-job-item-${job.id}`">
               <div class="job-title">
                 {{ job.jobTitle }}
               </div>
@@ -142,13 +142,13 @@ onMounted(async () => {
                 <span>{{ job.location }}</span>
               </div>
               <div class="job-actions">
-                <el-button v-if="job.status === 'DRAFT'" type="primary" size="small" @click="$router.push(`/jobs/edit/${job.id}`)">
+                <el-button v-if="job.status === 'DRAFT'" type="primary" size="small" :data-testid="`employer-publish-job-${job.id}`" @click="$router.push(`/jobs/edit/${job.id}`)">
                   发布
                 </el-button>
-                <el-button size="small" @click="$router.push(`/jobs/edit/${job.id}`)">
+                <el-button size="small" :data-testid="`employer-edit-job-${job.id}`" @click="$router.push(`/jobs/edit/${job.id}`)">
                   编辑
                 </el-button>
-                <el-button size="small" @click="$router.push(`/jobs/detail/${job.id}`)">
+                <el-button size="small" :data-testid="`employer-view-applications-${job.id}`" @click="$router.push(`/jobs/detail/${job.id}`)">
                   查看申请
                 </el-button>
               </div>
@@ -156,7 +156,7 @@ onMounted(async () => {
           </div>
           <div v-else class="empty-state">
             <el-empty description="暂无岗位信息">
-              <el-button type="primary" @click="$router.push('/jobs/create')">
+              <el-button type="primary" data-testid="employer-create-first-job" @click="$router.push('/jobs/create')">
                 发布第一个岗位
               </el-button>
             </el-empty>
@@ -175,7 +175,7 @@ onMounted(async () => {
               description="请完善企业信息以发布岗位"
               show-icon
             />
-            <el-button type="primary" style="margin-top: 10px; width: 100%;" @click="$router.push('/profile/employer')">
+            <el-button type="primary" style="margin-top: 10px; width: 100%;" data-testid="employer-complete-profile" @click="$router.push('/profile/employer')">
               立即完善
             </el-button>
           </div>
@@ -186,7 +186,7 @@ onMounted(async () => {
               sub-title="您的企业信息已完整填写"
             >
               <template #extra>
-                <el-button type="primary" @click="$router.push('/profile/employer')">
+                <el-button type="primary" data-testid="employer-edit-profile" @click="$router.push('/profile/employer')">
                   编辑信息
                 </el-button>
               </template>

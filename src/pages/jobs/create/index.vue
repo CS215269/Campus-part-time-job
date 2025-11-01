@@ -178,11 +178,12 @@ onMounted(() => {
             placeholder="请输入岗位标题"
             maxlength="100"
             show-word-limit
+            data-testid="job-title"
           />
         </el-form-item>
 
         <el-form-item label="岗位分类" prop="category">
-          <el-select v-model="form.category" placeholder="请选择岗位分类" style="width: 160px;">
+          <el-select v-model="form.category" placeholder="请选择岗位分类" style="width: 160px;" data-testid="job-category">
             <el-option
               v-for="category in jobCategories"
               :key="category"
@@ -198,6 +199,7 @@ onMounted(() => {
             placeholder="请输入工作地点"
             maxlength="100"
             show-word-limit
+            data-testid="job-location"
           />
         </el-form-item>
 
@@ -209,6 +211,7 @@ onMounted(() => {
             placeholder="请描述工作时间安排"
             maxlength="200"
             show-word-limit
+            data-testid="job-worktime"
           />
         </el-form-item>
 
@@ -219,6 +222,7 @@ onMounted(() => {
             :max="100"
             placeholder="请输入需求人数"
             style="width: 200px;"
+            data-testid="job-required-number"
           />
         </el-form-item>
 
@@ -228,6 +232,7 @@ onMounted(() => {
             placeholder="如：100-200元/天 或 3000-5000元/月"
             maxlength="50"
             show-word-limit
+            data-testid="job-salary-standard"
           />
         </el-form-item>
 
@@ -238,15 +243,16 @@ onMounted(() => {
             :precision="2"
             placeholder="请输入薪资金额（元）"
             style="width: 200px;"
+            data-testid="job-salary-amount"
           />
         </el-form-item>
 
         <el-form-item label="岗位性质">
-          <el-radio-group v-model="form.isSchoolInternal" @change="handleNatureChange(form.isSchoolInternal)">
-            <el-radio :label="true">
+          <el-radio-group v-model="form.isSchoolInternal" @change="handleNatureChange(form.isSchoolInternal)" data-testid="job-school-internal">
+            <el-radio :label="true" data-testid="job-school-internal-true">
               校内兼职
             </el-radio>
-            <el-radio :label="false">
+            <el-radio :label="false" data-testid="job-school-internal-false">
               校外兼职
             </el-radio>
           </el-radio-group>
@@ -256,11 +262,11 @@ onMounted(() => {
           label="工作类型"
           v-if="!form.isSchoolInternal"
         >
-          <el-radio-group v-model="form.isFullTime">
-            <el-radio :label="true">
+          <el-radio-group v-model="form.isFullTime" data-testid="job-fulltime">
+            <el-radio :label="true" data-testid="job-fulltime-true">
               全职
             </el-radio>
-            <el-radio :label="false">
+            <el-radio :label="false" data-testid="job-fulltime-false">
               兼职
             </el-radio>
           </el-radio-group>
@@ -274,6 +280,7 @@ onMounted(() => {
             format="YYYY-MM-DD HH:mm:ss"
             value-format="YYYY-MM-DDTHH:mm:ss"
             style="width: 100%;"
+            data-testid="job-application-deadline"
           />
         </el-form-item>
 
@@ -285,6 +292,7 @@ onMounted(() => {
             format="YYYY-MM-DD"
             value-format="YYYY-MM-DD"
             style="width: 100%;"
+            data-testid="job-start-date"
           />
         </el-form-item>
 
@@ -296,6 +304,7 @@ onMounted(() => {
             format="YYYY-MM-DD"
             value-format="YYYY-MM-DD"
             style="width: 100%;"
+            data-testid="job-end-date"
           />
         </el-form-item>
 
@@ -307,25 +316,26 @@ onMounted(() => {
             placeholder="请详细描述岗位要求、工作内容、任职资格等"
             maxlength="1000"
             show-word-limit
+            data-testid="job-description"
           />
         </el-form-item>
 
         <el-form-item label="发布方式">
-          <el-radio-group v-model="form.publishImmediately">
-            <el-radio :label="true">
+          <el-radio-group v-model="form.publishImmediately" data-testid="job-publish-immediately">
+            <el-radio :label="true" data-testid="job-publish-immediately-true">
               立即发布
             </el-radio>
-            <el-radio :label="false">
+            <el-radio :label="false" data-testid="job-publish-immediately-false">
               保存为草稿
             </el-radio>
           </el-radio-group>
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" @click="handleSubmit" :loading="loading">
+          <el-button type="primary" @click="handleSubmit" :loading="loading" data-testid="job-submit-btn">
             {{ form.publishImmediately ? '立即发布' : '保存草稿' }}
           </el-button>
-          <el-button @click="handleCancel">
+          <el-button @click="handleCancel" data-testid="job-cancel-btn">
             取消
           </el-button>
         </el-form-item>

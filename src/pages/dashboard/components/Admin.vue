@@ -147,6 +147,7 @@ onMounted(async () => {
             <el-button
               type="primary"
               style="width: 100%; margin-bottom: 10px;"
+              data-testid="admin-certificates-audit"
               @click="$router.push('/admin/certificates')"
             >
               <el-icon><Document /></el-icon>
@@ -155,6 +156,7 @@ onMounted(async () => {
             <el-button
               type="success"
               style="width: 100%; margin-bottom: 10px;"
+              data-testid="admin-audit-history"
               @click="$router.push('/admin/audit-history')"
             >
               <el-icon><Timer /></el-icon>
@@ -163,6 +165,7 @@ onMounted(async () => {
             <el-button
               type="info"
               style="width: 100%;"
+              data-testid="admin-detailed-stats"
               @click="$router.push('/admin/stats')"
             >
               <el-icon><PieChart /></el-icon>

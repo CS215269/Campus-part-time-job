@@ -408,7 +408,7 @@ onMounted(() => {
             <span class="header-title">我的简历</span>
           </div>
           <div class="header-right">
-            <el-button type="primary" @click="handleCreate" :icon="Plus">
+            <el-button type="primary" @click="handleCreate" :icon="Plus" data-testid="resume-create-btn">
               创建简历
             </el-button>
           </div>
@@ -417,7 +417,7 @@ onMounted(() => {
 
       <div v-if="!hasResume && !loading" class="empty-state">
         <el-empty description="暂无简历">
-          <el-button type="primary" @click="handleCreate" :icon="Plus">
+          <el-button type="primary" @click="handleCreate" :icon="Plus" data-testid="resume-empty-create-btn">
             创建第一份简历
           </el-button>
         </el-empty>
@@ -460,13 +460,13 @@ onMounted(() => {
 
               <div class="resume-item-actions">
                 <el-button-group>
-                  <el-button size="small" @click="handleView(resume)" :icon="View">
+                  <el-button size="small" @click="handleView(resume)" :icon="View" :data-testid="`resume-view-${resume.resumeId}`">
                     查看
                   </el-button>
-                  <el-button size="small" @click="handleEdit(resume)" :icon="Edit">
+                  <el-button size="small" @click="handleEdit(resume)" :icon="Edit" :data-testid="`resume-edit-${resume.resumeId}`">
                     编辑
                   </el-button>
-                  <el-button size="small" @click="handleDelete(resume)" :icon="Delete" type="danger">
+                  <el-button size="small" @click="handleDelete(resume)" :icon="Delete" type="danger" :data-testid="`resume-delete-${resume.resumeId}`">
                     删除
                   </el-button>
                 </el-button-group>
@@ -477,6 +477,7 @@ onMounted(() => {
                     size="small"
                     type="success"
                     @click="handlePublish(resume)"
+                    :data-testid="`resume-publish-${resume.resumeId}`"
                   >
                     发布
                   </el-button>
@@ -485,6 +486,7 @@ onMounted(() => {
                     size="small"
                     type="warning"
                     @click="handleUnpublish(resume)"
+                    :data-testid="`resume-unpublish-${resume.resumeId}`"
                   >
                     取消发布
                   </el-button>
@@ -493,6 +495,7 @@ onMounted(() => {
                     size="small"
                     type="primary"
                     @click="handleSetDefault(resume)"
+                    :data-testid="`resume-set-default-${resume.resumeId}`"
                   >
                     设为默认
                   </el-button>
@@ -852,10 +855,10 @@ onMounted(() => {
         </el-form>
       </el-scrollbar>
       <template #footer>
-        <el-button @click="showCreateDialog = false">
+        <el-button @click="showCreateDialog = false" data-testid="resume-create-dialog-cancel">
           取消
         </el-button>
-        <el-button type="primary" @click="handleCreateSubmit" :loading="creating">
+        <el-button type="primary" @click="handleCreateSubmit" :loading="creating" data-testid="resume-create-dialog-submit">
           创建
         </el-button>
       </template>
@@ -1208,10 +1211,10 @@ onMounted(() => {
         </el-form>
       </el-scrollbar>
       <template #footer>
-        <el-button @click="showEditDialog = false">
+        <el-button @click="showEditDialog = false" data-testid="resume-edit-dialog-cancel">
           取消
         </el-button>
-        <el-button type="primary" @click="handleEditSubmit" :loading="updating">
+        <el-button type="primary" @click="handleEditSubmit" :loading="updating" data-testid="resume-edit-dialog-submit">
           更新
         </el-button>
       </template>
@@ -1332,7 +1335,7 @@ onMounted(() => {
         </div>
       </el-scrollbar>
       <template #footer>
-        <el-button @click="showViewDialog = false">
+        <el-button @click="showViewDialog = false" data-testid="resume-view-dialog-close">
           关闭
         </el-button>
       </template>

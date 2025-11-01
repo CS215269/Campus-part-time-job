@@ -231,31 +231,31 @@ function getStatusLabel(status: string) {
     <!-- 操作按钮 -->
     <div class="actions">
       <template v-if="application.status === 'APPLIED'">
-        <el-button type="success" @click="handleAction('VIEWED')">
+        <el-button type="success" @click="handleAction('VIEWED')" data-testid="application-detail-mark-viewed">
           标记已查看
         </el-button>
-        <el-button type="danger" @click="handleReject">
+        <el-button type="danger" @click="handleReject" data-testid="application-detail-reject">
           拒绝申请
         </el-button>
       </template>
 
       <template v-if="application.status === 'VIEWED'">
-        <el-button type="warning" @click="handleInterview">
+        <el-button type="warning" @click="handleInterview" data-testid="application-detail-interview">
           邀请面试
         </el-button>
-        <el-button type="success" @click="handleAction('HIRED')">
+        <el-button type="success" @click="handleAction('HIRED')" data-testid="application-detail-hire">
           直接录用
         </el-button>
-        <el-button type="danger" @click="handleReject">
+        <el-button type="danger" @click="handleReject" data-testid="application-detail-reject">
           拒绝申请
         </el-button>
       </template>
 
       <template v-if="application.status === 'INTERVIEW_INVITED'">
-        <el-button type="success" @click="handleAction('HIRED')">
+        <el-button type="success" @click="handleAction('HIRED')" data-testid="application-detail-hire">
           录用
         </el-button>
-        <el-button type="danger" @click="handleReject">
+        <el-button type="danger" @click="handleReject" data-testid="application-detail-reject">
           拒绝
         </el-button>
       </template>
@@ -281,6 +281,7 @@ function getStatusLabel(status: string) {
             format="YYYY-MM-DD HH:mm"
             value-format="YYYY-MM-DDTHH:mm:ss"
             style="width: 100%"
+            data-testid="application-detail-interview-time"
           />
         </el-form-item>
         <el-form-item label="反馈信息" prop="feedback">
@@ -289,14 +290,15 @@ function getStatusLabel(status: string) {
             type="textarea"
             :rows="3"
             placeholder="请输入反馈信息"
+            data-testid="application-detail-interview-feedback"
           />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="interviewDialogVisible = false">
+        <el-button @click="interviewDialogVisible = false" data-testid="application-detail-interview-cancel">
           取消
         </el-button>
-        <el-button type="primary" @click="submitInterview">
+        <el-button type="primary" @click="submitInterview" data-testid="application-detail-interview-submit">
           确认邀请
         </el-button>
       </template>
@@ -320,14 +322,15 @@ function getStatusLabel(status: string) {
             type="textarea"
             :rows="3"
             placeholder="请输入拒绝原因"
+            data-testid="application-detail-reject-feedback"
           />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="rejectDialogVisible = false">
+        <el-button @click="rejectDialogVisible = false" data-testid="application-detail-reject-cancel">
           取消
         </el-button>
-        <el-button type="danger" @click="submitReject">
+        <el-button type="danger" @click="submitReject" data-testid="application-detail-reject-submit">
           确认拒绝
         </el-button>
       </template>

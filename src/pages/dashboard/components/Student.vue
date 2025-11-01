@@ -119,13 +119,13 @@ onMounted(async () => {
           <template #header>
             <div class="card-header">
               <span>最新岗位推荐</span>
-              <el-button type="primary" size="small" @click="$router.push('/job-market/list')">
+              <el-button type="primary" size="small" data-testid="student-view-all-jobs" @click="$router.push('/job-market/list')">
                 查看全部
               </el-button>
             </div>
           </template>
           <div v-if="recentJobs.length > 0">
-            <div v-for="job in recentJobs" :key="job.id" class="job-item">
+            <div v-for="job in recentJobs" :key="job.id" class="job-item" :data-testid="`student-job-item-${job.id}`">
               <div class="job-title">
                 {{ job.jobTitle }}
               </div>
@@ -135,10 +135,10 @@ onMounted(async () => {
                 <span>{{ job.location }}</span>
               </div>
               <div class="job-actions">
-                <el-button type="primary" size="small">
+                <el-button type="primary" size="small" :data-testid="`student-apply-job-${job.id}`">
                   立即申请
                 </el-button>
-                <el-button size="small">
+                <el-button size="small" :data-testid="`student-view-job-detail-${job.id}`">
                   查看详情
                 </el-button>
               </div>
@@ -161,7 +161,7 @@ onMounted(async () => {
               description="请完善个人信息以提高求职成功率"
               show-icon
             />
-            <el-button type="primary" style="margin-top: 10px; width: 100%;" @click="$router.push('/profile/student')">
+            <el-button type="primary" style="margin-top: 10px; width: 100%;" data-testid="student-complete-profile" @click="$router.push('/profile/student')">
               立即完善
             </el-button>
           </div>
@@ -172,7 +172,7 @@ onMounted(async () => {
               sub-title="您的个人信息已完整填写"
             >
               <template #extra>
-                <el-button type="primary" @click="$router.push('/profile/student')">
+                <el-button type="primary" data-testid="student-edit-profile" @click="$router.push('/profile/student')">
                   编辑信息
                 </el-button>
               </template>

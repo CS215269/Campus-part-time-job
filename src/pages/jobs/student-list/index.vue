@@ -110,17 +110,18 @@ onMounted(() => {
             placeholder="搜索岗位标题或描述"
             clearable
             @keyup.enter="handleQuery"
+            data-testid="student-jobs-keyword"
           />
         </el-form-item>
         <el-form-item label="岗位分类">
-          <el-select v-model="queryParams.category" placeholder="请选择分类" clearable @change="handleQuery" style="width: 160px;">
-            <el-option label="技术类" value="技术类" />
-            <el-option label="服务类" value="服务类" />
-            <el-option label="教育类" value="教育类" />
-            <el-option label="销售类" value="销售类" />
-            <el-option label="行政类" value="行政类" />
-            <el-option label="设计类" value="设计类" />
-            <el-option label="其他" value="其他" />
+          <el-select v-model="queryParams.category" placeholder="请选择分类" clearable @change="handleQuery" style="width: 160px;" data-testid="student-jobs-category">
+            <el-option label="技术类" value="技术类" data-testid="student-jobs-category-tech" />
+            <el-option label="服务类" value="服务类" data-testid="student-jobs-category-service" />
+            <el-option label="教育类" value="教育类" data-testid="student-jobs-category-education" />
+            <el-option label="销售类" value="销售类" data-testid="student-jobs-category-sales" />
+            <el-option label="行政类" value="行政类" data-testid="student-jobs-category-admin" />
+            <el-option label="设计类" value="设计类" data-testid="student-jobs-category-design" />
+            <el-option label="其他" value="其他" data-testid="student-jobs-category-other" />
           </el-select>
         </el-form-item>
         <el-form-item label="工作地点">
@@ -129,6 +130,7 @@ onMounted(() => {
             placeholder="请输入工作地点"
             clearable
             @keyup.enter="handleQuery"
+            data-testid="student-jobs-location"
           />
         </el-form-item>
         <el-form-item label="薪资范围">
@@ -140,6 +142,7 @@ onMounted(() => {
             clearable
             style="width: 100px;"
             @keyup.enter="handleQuery"
+            data-testid="student-jobs-min-salary"
           />
           <span class="mx-2">-</span>
           <el-input
@@ -150,13 +153,14 @@ onMounted(() => {
             clearable
             style="width: 100px;"
             @keyup.enter="handleQuery"
+            data-testid="student-jobs-max-salary"
           />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handleQuery">
+          <el-button type="primary" @click="handleQuery" data-testid="student-jobs-search-btn">
             查询
           </el-button>
-          <el-button @click="resetQuery">
+          <el-button @click="resetQuery" data-testid="student-jobs-reset-btn">
             重置
           </el-button>
         </el-form-item>
@@ -200,7 +204,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="操作" width="100" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="handleView(row)">
+            <el-button link type="primary" @click="handleView(row)" :data-testid="`student-jobs-view-detail-${row.jobId}`">
               查看详情
             </el-button>
           </template>
@@ -216,6 +220,7 @@ onMounted(() => {
           layout="total, sizes, prev, pager, next, jumper"
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
+          data-testid="student-jobs-pagination"
         />
       </div>
 

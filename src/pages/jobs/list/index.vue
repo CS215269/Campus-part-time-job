@@ -127,18 +127,18 @@ onMounted(() => {
     <el-card class="filter-container">
       <el-form :inline="true" :model="queryParams" class="demo-form-inline">
         <el-form-item label="岗位状态">
-          <el-select v-model="queryParams.status" placeholder="请选择状态" clearable @change="handleQuery" style="width: 160px;">
-            <el-option label="草稿" value="DRAFT" />
-            <el-option label="已发布" value="PUBLISHED" />
-            <el-option label="已关闭" value="CLOSED" />
-            <el-option label="已取消" value="CANCELLED" />
+          <el-select v-model="queryParams.status" placeholder="请选择状态" clearable @change="handleQuery" style="width: 160px;" data-testid="employer-jobs-status-filter">
+            <el-option label="草稿" value="DRAFT" data-testid="employer-jobs-status-draft" />
+            <el-option label="已发布" value="PUBLISHED" data-testid="employer-jobs-status-published" />
+            <el-option label="已关闭" value="CLOSED" data-testid="employer-jobs-status-closed" />
+            <el-option label="已取消" value="CANCELLED" data-testid="employer-jobs-status-cancelled" />
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handleQuery">
+          <el-button type="primary" @click="handleQuery" data-testid="employer-jobs-query-btn">
             查询
           </el-button>
-          <el-button @click="resetQuery">
+          <el-button @click="resetQuery" data-testid="employer-jobs-reset-btn">
             重置
           </el-button>
         </el-form-item>
@@ -149,7 +149,7 @@ onMounted(() => {
       <template #header>
         <div class="card-header">
           <span>岗位列表</span>
-          <el-button type="primary" @click="handleCreate">
+          <el-button type="primary" @click="handleCreate" data-testid="employer-jobs-create-btn">
             发布新岗位
           </el-button>
         </div>
@@ -171,16 +171,16 @@ onMounted(() => {
         <el-table-column prop="createdAt" label="创建时间" width="160" />
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="handleView(row)">
+            <el-button link type="primary" @click="handleView(row)" :data-testid="`employer-jobs-view-${row.jobId}`">
               查看
             </el-button>
-            <el-button v-if="row.status === 'DRAFT'" link type="primary" @click="handleEdit(row)">
+            <el-button v-if="row.status === 'DRAFT'" link type="primary" @click="handleEdit(row)" :data-testid="`employer-jobs-edit-${row.jobId}`">
               编辑
             </el-button>
-            <el-button v-if="row.status === 'DRAFT'" link type="success" @click="handlePublish(row)">
+            <el-button v-if="row.status === 'DRAFT'" link type="success" @click="handlePublish(row)" :data-testid="`employer-jobs-publish-${row.jobId}`">
               发布
             </el-button>
-            <el-button v-if="row.status !== 'PUBLISHED'" link type="danger" @click="handleDelete(row)">
+            <el-button v-if="row.status !== 'PUBLISHED'" link type="danger" @click="handleDelete(row)" :data-testid="`employer-jobs-delete-${row.jobId}`">
               删除
             </el-button>
           </template>
@@ -196,6 +196,7 @@ onMounted(() => {
           layout="total, sizes, prev, pager, next, jumper"
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
+          data-testid="employer-jobs-pagination"
         />
       </div>
     </el-card>

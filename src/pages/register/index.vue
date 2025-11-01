@@ -241,6 +241,7 @@ createCode()
                 tabindex="1"
                 :prefix-icon="User"
                 size="large"
+                data-testid="register-username"
               />
             </el-form-item>
 
@@ -252,6 +253,7 @@ createCode()
                 tabindex="2"
                 :prefix-icon="Lock"
                 size="large"
+                data-testid="register-password"
                 show-password
                 @blur="handleBlur"
                 @focus="handleFocus"
@@ -266,6 +268,7 @@ createCode()
                 tabindex="3"
                 :prefix-icon="Lock"
                 size="large"
+                data-testid="register-confirm-password"
                 show-password
                 @blur="handleBlur"
                 @focus="handleFocus"
@@ -280,12 +283,13 @@ createCode()
                 tabindex="4"
                 :prefix-icon="User"
                 size="large"
+                data-testid="register-nickname"
               />
             </el-form-item>
 
             <!-- 角色选择区域 -->
             <el-form-item prop="role" class="role-selection-item">
-              <div class="role-selection-section">
+              <div class="role-selection-section" data-testid="register-role-section">
                 <div class="section-title">
                   请选择用户角色
                 </div>
@@ -293,6 +297,7 @@ createCode()
                   <button
                     v-for="button in roleButtons"
                     :key="button.value"
+                    :data-testid="`register-role-${button.value}`"
                     class="role-button" :class="[
                       { active: registerFormData.role === button.value },
                     ]"
@@ -317,11 +322,12 @@ createCode()
                 :prefix-icon="Key"
                 maxlength="7"
                 size="large"
+                data-testid="register-captcha"
                 @blur="handleBlur"
                 @focus="handleFocus"
               >
                 <template #append>
-                  <el-image :src="codeUrl" draggable="false" @click="createCode">
+                  <el-image :src="codeUrl" draggable="false" data-testid="register-captcha-image" @click="createCode">
                     <template #placeholder>
                       <el-icon>
                         <Picture />
@@ -338,10 +344,10 @@ createCode()
             </el-form-item>
 
             <div class="button-group">
-              <el-button :loading="loading" type="primary" size="large" @click.prevent="handleRegister">
+              <el-button :loading="loading" type="primary" size="large" data-testid="register-submit" @click.prevent="handleRegister">
                 注 册
               </el-button>
-              <el-button size="large" @click.prevent="goToLogin">
+              <el-button size="large" data-testid="register-back-to-login" @click.prevent="goToLogin">
                 返回登录
               </el-button>
             </div>
@@ -362,6 +368,7 @@ createCode()
                   type="text"
                   :prefix-icon="User"
                   size="large"
+                  data-testid="register-student-name"
                 />
               </el-form-item>
               <el-form-item prop="studentGender">
@@ -370,6 +377,7 @@ createCode()
                   placeholder="学生性别"
                   size="large"
                   style="width: 100%"
+                  data-testid="register-student-gender"
                 >
                   <el-option label="男" value="男" />
                   <el-option label="女" value="女" />
@@ -382,6 +390,7 @@ createCode()
                   type="text"
                   :prefix-icon="User"
                   size="large"
+                  data-testid="register-student-major"
                 />
               </el-form-item>
               <el-form-item prop="studentClassName">
@@ -391,6 +400,7 @@ createCode()
                   type="text"
                   :prefix-icon="User"
                   size="large"
+                  data-testid="register-student-classname"
                 />
               </el-form-item>
               <el-form-item prop="studentPhone">
@@ -400,6 +410,7 @@ createCode()
                   type="text"
                   :prefix-icon="User"
                   size="large"
+                  data-testid="register-student-phone"
                 />
               </el-form-item>
             </template>
@@ -417,6 +428,7 @@ createCode()
                   type="text"
                   :prefix-icon="User"
                   size="large"
+                  data-testid="register-company-name"
                 />
               </el-form-item>
               <el-form-item prop="companyEmail">
@@ -426,6 +438,7 @@ createCode()
                   type="text"
                   :prefix-icon="User"
                   size="large"
+                  data-testid="register-company-email"
                 />
               </el-form-item>
             </template>
@@ -435,6 +448,7 @@ createCode()
                 type="info"
                 plain
                 size="large"
+                data-testid="register-skip-personal-info"
                 @click="skipPersonalInfo"
                 class="skip-button"
               >

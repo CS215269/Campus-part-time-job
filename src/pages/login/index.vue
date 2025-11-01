@@ -107,6 +107,7 @@ createCode()
               tabindex="1"
               :prefix-icon="User"
               size="large"
+              data-testid="login-username"
             />
           </el-form-item>
           <el-form-item prop="password">
@@ -118,6 +119,7 @@ createCode()
               :prefix-icon="Lock"
               size="large"
               show-password
+              data-testid="login-password"
               @blur="handleBlur"
               @focus="handleFocus"
             />
@@ -131,11 +133,12 @@ createCode()
               :prefix-icon="Key"
               maxlength="7"
               size="large"
+              data-testid="login-captcha"
               @blur="handleBlur"
               @focus="handleFocus"
             >
               <template #append>
-                <el-image :src="codeUrl" draggable="false" @click="createCode">
+                <el-image :src="codeUrl" draggable="false" data-testid="login-captcha-image" @click="createCode">
                   <template #placeholder>
                     <el-icon>
                       <Picture />
@@ -150,13 +153,13 @@ createCode()
               </template>
             </el-input>
           </el-form-item>
-          <el-button :loading="loading" type="primary" size="large" @click.prevent="handleLogin">
+          <el-button :loading="loading" type="primary" size="large" data-testid="login-submit" @click.prevent="handleLogin">
             登 录
           </el-button>
         </el-form>
         <!-- <p>还没有账号?请先<a href="/register">注册</a></p> -->
-        <el-text size="large">
-          还没有账号?请先 <el-link underline="always" type="primary" @click.prevent="goToRegister">
+        <el-text size="large" data-testid="login-register-text">
+          还没有账号?请先 <el-link underline="always" type="primary" data-testid="login-register-link" @click.prevent="goToRegister">
             注册
           </el-link>
         </el-text>

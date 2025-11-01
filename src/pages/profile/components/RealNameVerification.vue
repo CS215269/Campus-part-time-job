@@ -267,6 +267,7 @@ onMounted(() => {
                       circle
                       @click.stop="handleRemove('front')"
                       :disabled="verificationStatus === 'PENDING'"
+                      data-testid="verification-remove-front"
                     />
                   </div>
                 </div>
@@ -305,6 +306,7 @@ onMounted(() => {
                       circle
                       @click.stop="handleRemove('back')"
                       :disabled="verificationStatus === 'PENDING'"
+                      data-testid="verification-remove-back"
                     />
                   </div>
                 </div>
@@ -335,7 +337,7 @@ onMounted(() => {
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="handleClose" :disabled="saving">
+        <el-button @click="handleClose" :disabled="saving" data-testid="verification-cancel-btn">
           {{ verificationStatus === 'approved' ? '关闭' : '取消' }}
         </el-button>
         <el-button
@@ -344,6 +346,7 @@ onMounted(() => {
           @click="handleSubmit"
           :loading="saving"
           :disabled="verificationStatus === 'PENDING'"
+          data-testid="verification-submit-btn"
         >
           <el-icon v-if="saving">
             <Loading />

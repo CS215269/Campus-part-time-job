@@ -48,7 +48,7 @@ onMounted(() => {
         </p>
       </div>
       <div class="action-section">
-        <el-button @click="fetchSystemStats" :loading="loading">
+        <el-button data-testid="super-admin-refresh-data" @click="fetchSystemStats" :loading="loading">
           <el-icon><Refresh /></el-icon>
           刷新数据
         </el-button>

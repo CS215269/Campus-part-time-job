@@ -173,7 +173,7 @@ onMounted(() => {
             :job-title="jobDetail.jobTitle"
             @success="handleApplySuccess"
           />
-          <el-button size="large" @click="handleBack">
+          <el-button size="large" @click="handleBack" data-testid="student-detail-back-btn">
             返回列表
           </el-button>
         </div>
@@ -181,7 +181,7 @@ onMounted(() => {
 
       <div v-else-if="!loading" class="empty-state">
         <el-empty description="未找到岗位信息" />
-        <el-button type="primary" @click="handleBack">
+        <el-button type="primary" @click="handleBack" data-testid="student-detail-empty-back-btn">
           返回列表
         </el-button>
       </div>

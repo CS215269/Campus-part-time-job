@@ -80,7 +80,7 @@ defineExpose({
 
 <template>
   <div>
-    <el-button type="primary" size="large" @click="openDialog">
+    <el-button type="primary" size="large" @click="openDialog" data-testid="job-apply-btn">
       申请岗位
     </el-button>
 
@@ -110,17 +110,19 @@ defineExpose({
             placeholder="请简单介绍您的优势或对该岗位的兴趣（选填）"
             maxlength="500"
             show-word-limit
+            data-testid="job-application-note"
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <span class="dialog-footer">
-          <el-button @click="handleCancel">取消</el-button>
+          <el-button @click="handleCancel" data-testid="job-application-cancel">取消</el-button>
           <el-button
             type="primary"
             :loading="loading"
             @click="handleSubmit"
+            data-testid="job-application-submit"
           >
             确认申请
           </el-button>

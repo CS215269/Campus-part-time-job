@@ -210,12 +210,13 @@ onMounted(() => {
     <div class="filter-section">
       <el-form :inline="true" :model="filterForm">
         <el-form-item label="申请状态">
-          <el-select v-model="filterForm.status" placeholder="请选择状态" clearable @change="handleFilterChange" style="width: 160px;">
+          <el-select v-model="filterForm.status" placeholder="请选择状态" clearable @change="handleFilterChange" style="width: 160px;" data-testid="employer-applications-status-filter">
             <el-option
               v-for="option in STATUS_OPTIONS"
               :key="option.value"
               :label="option.label"
               :value="option.value"
+              :data-testid="`employer-applications-status-${option.value}`"
             />
           </el-select>
         </el-form-item>
@@ -225,13 +226,14 @@ onMounted(() => {
             placeholder="请输入岗位名称"
             clearable
             @keyup.enter="handleFilterChange"
+            data-testid="employer-applications-job-title-filter"
           />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handleFilterChange">
+          <el-button type="primary" @click="handleFilterChange" data-testid="employer-applications-filter-btn">
             筛选
           </el-button>
-          <el-button @click="resetFilter">
+          <el-button @click="resetFilter" data-testid="employer-applications-reset-btn">
             重置
           </el-button>
         </el-form-item>
@@ -262,7 +264,7 @@ onMounted(() => {
         <el-table-column prop="applicationNote" label="申请备注" min-width="200" show-overflow-tooltip />
         <el-table-column label="操作" width="200" fixed="right">
           <template #default="{ row }">
-            <el-button type="primary" size="small" @click.stop="viewDetail(row)">
+            <el-button type="primary" size="small" @click.stop="viewDetail(row)" :data-testid="`employer-applications-view-${row.id}`">
               查看详情
             </el-button>
             <el-button
@@ -270,6 +272,7 @@ onMounted(() => {
               type="success"
               size="small"
               @click.stop="handleAction(row, 'VIEWED')"
+              :data-testid="`employer-applications-mark-viewed-${row.id}`"
             >
               标记已查看
             </el-button>
@@ -278,6 +281,7 @@ onMounted(() => {
               type="warning"
               size="small"
               @click.stop="handleInterview(row)"
+              :data-testid="`employer-applications-interview-${row.id}`"
             >
               邀请面试
             </el-button>
@@ -295,6 +299,7 @@ onMounted(() => {
           layout="total, sizes, prev, pager, next, jumper"
           @size-change="handleSizeChange"
           @current-change="handleCurrentChange"
+          data-testid="employer-applications-pagination"
         />
       </div>
     </div>
@@ -334,6 +339,7 @@ onMounted(() => {
             format="YYYY-MM-DD HH:mm"
             value-format="YYYY-MM-DDTHH:mm:ss"
             style="width: 100%"
+            data-testid="employer-applications-interview-time"
           />
         </el-form-item>
         <el-form-item label="反馈信息" prop="feedback">
@@ -342,14 +348,15 @@ onMounted(() => {
             type="textarea"
             :rows="3"
             placeholder="请输入反馈信息"
+            data-testid="employer-applications-feedback"
           />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="interviewDialogVisible = false">
+        <el-button @click="interviewDialogVisible = false" data-testid="employer-applications-interview-cancel">
           取消
         </el-button>
-        <el-button type="primary" @click="submitInterview">
+        <el-button type="primary" @click="submitInterview" data-testid="employer-applications-interview-submit">
           确认邀请
         </el-button>
       </template>

@@ -356,11 +356,11 @@ onMounted(() => {
 
     <!-- 操作按钮 -->
     <div class="action-bar">
-      <el-button type="primary" @click="showAddDialog">
+      <el-button type="primary" @click="showAddDialog" data-testid="certificates-submit-btn">
         <el-icon><Plus /></el-icon>
         提交资质证书
       </el-button>
-      <el-button @click="fetchCertificates">
+      <el-button @click="fetchCertificates" data-testid="certificates-refresh-btn">
         <el-icon><Refresh /></el-icon>
         刷新列表
       </el-button>
@@ -401,6 +401,7 @@ onMounted(() => {
               type="primary"
               size="small"
               @click="showEditDialog(row)"
+              :data-testid="`certificates-edit-${row.id}`"
             >
               编辑
             </el-button>
@@ -409,6 +410,7 @@ onMounted(() => {
               type="danger"
               size="small"
               @click="deleteCertificate(row)"
+              :data-testid="`certificates-delete-${row.id}`"
             >
               删除
             </el-button>
@@ -417,6 +419,7 @@ onMounted(() => {
               type="info"
               size="small"
               @click="openFile(row.filePath)"
+              :data-testid="`certificates-view-file-${row.id}`"
             >
               查看文件
             </el-button>
@@ -426,7 +429,7 @@ onMounted(() => {
 
       <div v-if="certificates.length === 0 && !loading" class="empty-state">
         <el-empty description="暂无资质证书">
-          <el-button type="primary" @click="showAddDialog">
+          <el-button type="primary" @click="showAddDialog" data-testid="certificates-empty-submit-btn">
             提交第一个资质证书
           </el-button>
         </el-empty>
@@ -441,15 +444,16 @@ onMounted(() => {
     >
       <el-form :model="form" label-width="100px">
         <el-form-item label="证书名称" required>
-          <el-input v-model="form.certificateName" placeholder="请输入证书名称" />
+          <el-input v-model="form.certificateName" placeholder="请输入证书名称" data-testid="certificates-form-name" />
         </el-form-item>
         <el-form-item label="证书类型" required>
-          <el-select v-model="form.certificateType" placeholder="请选择证书类型" style="width: 100%">
+          <el-select v-model="form.certificateType" placeholder="请选择证书类型" style="width: 100%" data-testid="certificates-form-type">
             <el-option
               v-for="type in certificateTypes"
               :key="type.value"
               :label="type.label"
               :value="type.value"
+              :data-testid="`certificates-form-type-${type.value}`"
             />
           </el-select>
         </el-form-item>
@@ -461,8 +465,9 @@ onMounted(() => {
             :limit="1"
             accept=".jpg,.jpeg,.png,.pdf,.doc,.docx"
             :on-change="handleFileChange"
+            data-testid="certificates-form-file-upload"
           >
-            <el-button type="primary">
+            <el-button type="primary" data-testid="certificates-form-select-file-btn">
               <el-icon><Upload /></el-icon>
               选择文件
             </el-button>
@@ -485,16 +490,17 @@ onMounted(() => {
             type="textarea"
             :rows="3"
             placeholder="请输入证书描述（选填）"
+            data-testid="certificates-form-description"
           />
         </el-form-item>
       </el-form>
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="dialogVisible = false">
+          <el-button @click="dialogVisible = false" data-testid="certificates-form-cancel-btn">
             取消
           </el-button>
-          <el-button type="primary" @click="submitForm">
+          <el-button type="primary" @click="submitForm" data-testid="certificates-form-submit-btn">
             {{ isEdit ? '更新' : '提交' }}
           </el-button>
         </div>

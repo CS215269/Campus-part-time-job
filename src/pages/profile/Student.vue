@@ -251,15 +251,16 @@ onMounted(() => {
                   v-model="formData.fullName"
                   placeholder="请输入学生姓名"
                   :prefix-icon="User"
+                  data-testid="student-profile-fullname"
                 />
               </el-form-item>
 
               <el-form-item label="性别" prop="gender">
-                <el-radio-group v-model="formData.gender">
-                  <el-radio label="男">
+                <el-radio-group v-model="formData.gender" data-testid="student-profile-gender">
+                  <el-radio label="男" data-testid="student-profile-gender-male">
                     <el-icon><Male /></el-icon> 男
                   </el-radio>
-                  <el-radio label="女">
+                  <el-radio label="女" data-testid="student-profile-gender-female">
                     <el-icon><Female /></el-icon> 女
                   </el-radio>
                 </el-radio-group>
@@ -273,6 +274,7 @@ onMounted(() => {
                   placeholder="请输入年龄"
                   controls-position="right"
                   :precision="0"
+                  data-testid="student-profile-age"
                 />
               </el-form-item>
 
@@ -281,6 +283,7 @@ onMounted(() => {
                   v-model="formData.major"
                   placeholder="请输入专业名称"
                   :prefix-icon="Reading"
+                  data-testid="student-profile-major"
                 />
               </el-form-item>
 
@@ -289,6 +292,7 @@ onMounted(() => {
                   v-model="formData.className"
                   placeholder="请输入班级名称"
                   :prefix-icon="School"
+                  data-testid="student-profile-classname"
                 />
               </el-form-item>
 
@@ -298,6 +302,7 @@ onMounted(() => {
                   placeholder="请输入手机号码"
                   maxlength="11"
                   :prefix-icon="Phone"
+                  data-testid="student-profile-phone"
                 />
               </el-form-item>
             </el-form>
@@ -349,6 +354,7 @@ onMounted(() => {
                 @click="handleRealNameVerification"
                 :disabled="verificationStatus === 'pending'"
                 class="verification-btn"
+                data-testid="student-profile-verification-btn"
               >
                 <el-icon><Verified /></el-icon>
                 {{ verificationStatus === 'none' ? '开始认证' : verificationStatus === 'rejected' ? '重新认证' : '查看详情' }}
@@ -365,11 +371,12 @@ onMounted(() => {
           @click="handleEdit"
           size="large"
           :icon="Edit"
+          data-testid="student-profile-edit-btn"
         >
           {{ hasProfile ? '编辑信息' : '完善信息' }}
         </el-button>
         <template v-else>
-          <el-button @click="handleCancel" size="large" :icon="Close">
+          <el-button @click="handleCancel" size="large" :icon="Close" data-testid="student-profile-cancel-btn">
             取消
           </el-button>
           <el-button
@@ -378,6 +385,7 @@ onMounted(() => {
             :loading="saving"
             size="large"
             :icon="Check"
+            data-testid="student-profile-save-btn"
           >
             {{ hasProfile ? '保存' : '创建' }}
           </el-button>

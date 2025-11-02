@@ -3,17 +3,17 @@ import { expect, test } from "@playwright/test"
 test.describe("企业用户个人信息完善流程", () => {
   test.beforeEach(async ({ page }) => {
     // 模拟登录获取token
-    await page.goto("/login")
+    await page.goto("/#/login")
     await page.fill("[data-testid=\"login-username\"]", "testcompany")
     await page.fill("[data-testid=\"login-password\"]", "Test123456!")
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
     await page.click("[data-testid=\"login-submit\"]")
 
     // 等待登录成功
     await page.waitForURL("/dashboard")
 
     // 导航到企业信息页面
-    await page.goto("/profile/employer")
+    await page.goto("/#/profile/employer")
   })
 
   test("首次完善企业信息", async ({ page }) => {
@@ -364,11 +364,11 @@ test.describe("企业用户个人信息完善流程", () => {
     const originalName = await page.locator("[data-testid=\"employer-profile-name\"]").inputValue()
 
     // 导航到其他页面
-    await page.goto("/dashboard")
+    await page.goto("/#/dashboard")
     await page.waitForSelector("[data-testid=\"employer-dashboard-jobs\"]")
 
     // 返回到企业信息页面
-    await page.goto("/profile/employer")
+    await page.goto("/#/profile/employer")
     await page.waitForSelector("[data-testid=\"employer-profile-name\"]")
 
     // 验证数据保持一致

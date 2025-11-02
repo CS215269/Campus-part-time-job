@@ -4,17 +4,17 @@ import { expect, test } from "@playwright/test"
 test.describe("企业用户资质认证流程", () => {
   test.beforeEach(async ({ page }) => {
     // 模拟登录获取token
-    await page.goto("/login")
+    await page.goto("/#/login")
     await page.fill("[data-testid=\"login-username\"]", "testcompany")
     await page.fill("[data-testid=\"login-password\"]", "Test123456!")
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
     await page.click("[data-testid=\"login-submit\"]")
 
     // 等待登录成功
     await page.waitForURL("/dashboard")
 
     // 导航到资质认证页面
-    await page.goto("/profile/certificates")
+    await page.goto("/#/profile/certificates")
   })
 
   test("查看资质认证状态页面", async ({ page }) => {

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test"
 test.describe("企业用户登录流程", () => {
   test.beforeEach(async ({ page }) => {
     // 每次测试前导航到登录页面
-    await page.goto("/login")
+    await page.goto("/#/login")
   })
 
   test("成功登录企业账户", async ({ page }) => {
@@ -22,7 +22,7 @@ test.describe("企业用户登录流程", () => {
     await page.waitForTimeout(1000)
 
     // 假设验证码为1234（实际应用中需要OCR或手动输入）
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
     // 记住密码（可选）
     const rememberCheckbox = page.locator("[data-testid=\"login-remember\"]")
@@ -50,7 +50,7 @@ test.describe("企业用户登录流程", () => {
     await forgetPasswordLink.click()
 
     // 验证跳转到忘记密码页面
-    await expect(page).toHaveURL("/forget-password")
+    await expect(page).toHaveURL("/#/forget-password")
     await expect(page.locator("text=重置密码")).toBeVisible()
 
     // 测试忘记密码流程
@@ -64,7 +64,7 @@ test.describe("企业用户登录流程", () => {
     await expect(page.locator("text=验证码已发送")).toBeVisible()
 
     // 输入验证码
-    await page.fill("[data-testid=\"forget-password-code\"]", "123456")
+    await page.fill("[data-testid=\"forget-password-code\"]", "it1knq")
 
     // 提交重置请求
     await page.click("[data-testid=\"forget-password-submit\"]")
@@ -83,7 +83,7 @@ test.describe("企业用户登录流程", () => {
     await captchaImage.click()
     await page.waitForTimeout(1000)
 
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
     // 点击登录
     const loginButton = page.locator("[data-testid=\"login-submit\"]")
@@ -106,7 +106,7 @@ test.describe("企业用户登录流程", () => {
     await captchaImage.click()
     await page.waitForTimeout(1000)
 
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
     // 点击登录
     const loginButton = page.locator("[data-testid=\"login-submit\"]")
@@ -160,7 +160,7 @@ test.describe("企业用户登录流程", () => {
     await captchaImage.click()
     await page.waitForTimeout(1000)
 
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
     // 点击登录
     const loginButton = page.locator("[data-testid=\"login-submit\"]")
@@ -215,14 +215,14 @@ test.describe("企业用户登录流程", () => {
 
   test("从注册页面跳转到登录页面", async ({ page }) => {
     // 先导航到注册页面
-    await page.goto("/register")
+    await page.goto("/#/register")
 
     // 点击已有账号登录链接
     const loginLink = page.locator("[data-testid=\"register-login-link\"]")
     await loginLink.click()
 
     // 验证跳转到登录页面
-    await expect(page).toHaveURL("/login")
+    await expect(page).toHaveURL("/#/login")
     await expect(page.locator("[data-testid=\"login-username\"]")).toBeVisible()
   })
 
@@ -236,7 +236,7 @@ test.describe("企业用户登录流程", () => {
     await captchaImage.click()
     await page.waitForTimeout(1000)
 
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
     // 点击登录
     const loginButton = page.locator("[data-testid=\"login-submit\"]")
@@ -264,22 +264,22 @@ test.describe("企业用户登录流程", () => {
     await captchaImage.click()
     await page.waitForTimeout(1000)
 
-    await page.fill("[data-testid=\"login-captcha\"]", "1234")
+    await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
     // 点击登录
     const loginButton = page.locator("[data-testid=\"login-submit\"]")
     await loginButton.click()
 
     // 验证重定向到企业仪表板
-    await page.waitForURL("/dashboard")
+    await page.waitForURL("/#/dashboard")
     await expect(page).toHaveURL(/\/dashboard$/)
   })
 
   test("未授权访问保护页面", async ({ page }) => {
     // 尝试直接访问企业专用页面
-    await page.goto("/profile/employer")
+    await page.goto("/#/profile/employer")
 
     // 验证被重定向到登录页面
-    await expect(page).toHaveURL(/\/login$/)
+    await expect(page).toHaveURL(/\/#\/login$/)
   })
 })

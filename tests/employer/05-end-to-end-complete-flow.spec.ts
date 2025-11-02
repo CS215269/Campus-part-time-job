@@ -33,7 +33,7 @@ test.describe("企业用户端到端完整流程测试", () => {
     test("步骤1: 企业用户注册流程", async ({ page }) => {
       // 从首页跳转到注册页面
       await page.click("[data-testid=\"nav-register\"]")
-      await expect(page).toHaveURL("/register")
+      await expect(page).toHaveURL("/#/register")
 
       // 填写注册表单
       await page.fill("[data-testid=\"register-username\"]", companyUsername)
@@ -46,7 +46,7 @@ test.describe("企业用户端到端完整流程测试", () => {
       // 处理验证码
       await page.click("[data-testid=\"register-captcha-image\"]")
       await page.waitForTimeout(1000)
-      await page.fill("[data-testid=\"register-captcha\"]", "1234")
+      await page.fill("[data-testid=\"register-captcha\"]", "it1knq")
 
       // 同意协议并提交
       await page.click("[data-testid=\"register-agree-checkbox\"]")
@@ -54,7 +54,7 @@ test.describe("企业用户端到端完整流程测试", () => {
 
       // 验证注册成功
       await expect(page.locator("text=注册成功，请登录")).toBeVisible()
-      await expect(page).toHaveURL("/login")
+      await expect(page).toHaveURL("/#/login")
 
       // 保存企业用户信息用于后续测试
       console.log(`企业用户 ${companyUsername} 注册成功`)
@@ -62,7 +62,7 @@ test.describe("企业用户端到端完整流程测试", () => {
 
     test("步骤2: 企业用户登录流程", async ({ page }) => {
       // 确保在登录页面
-      await expect(page).toHaveURL("/login")
+      await expect(page).toHaveURL("/#/login")
 
       // 填写登录表单
       await page.fill("[data-testid=\"login-username\"]", companyUsername)
@@ -71,14 +71,14 @@ test.describe("企业用户端到端完整流程测试", () => {
       // 处理验证码
       await page.click("[data-testid=\"login-captcha-image\"]")
       await page.waitForTimeout(1000)
-      await page.fill("[data-testid=\"login-captcha\"]", "1234")
+      await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
       // 选择记住密码并登录
       await page.click("[data-testid=\"login-remember\"]")
       await page.click("[data-testid=\"login-submit\"]")
 
       // 验证登录成功
-      await expect(page).toHaveURL("/dashboard")
+      await expect(page).toHaveURL("/#/dashboard")
       await expect(page.locator("text=企业仪表板")).toBeVisible()
 
       // 验证企业特有功能可见
@@ -90,7 +90,7 @@ test.describe("企业用户端到端完整流程测试", () => {
     test("步骤3: 导航到企业信息完善页面", async ({ page }) => {
       // 从仪表板导航到企业信息页面
       await page.click("[data-testid=\"nav-profile\"]")
-      await expect(page).toHaveURL("/profile/employer")
+      await expect(page).toHaveURL("/#/profile/employer")
 
       // 验证企业信息页面加载完成
       await expect(page.locator("[data-testid=\"employer-profile-name\"]")).toBeVisible()
@@ -139,7 +139,7 @@ test.describe("企业用户端到端完整流程测试", () => {
 
     test("步骤5: 导航到资质认证页面", async ({ page }) => {
       // 从企业信息页面导航到资质认证页面
-      await page.goto("/profile/certificates")
+      await page.goto("/#/profile/certificates")
 
       // 验证资质认证页面加载完成
       await expect(page.locator("[data-testid=\"certificates-submit-btn\"]")).toBeVisible()
@@ -268,20 +268,20 @@ test.describe("企业用户端到端完整流程测试", () => {
 
     test("步骤10: 验证页面导航和持久化", async ({ page }) => {
       // 从资质认证页面导航到其他页面
-      await page.goto("/dashboard")
+      await page.goto("/#/dashboard")
 
       // 等待仪表板加载
       await expect(page.locator("[data-testid=\"employer-dashboard-jobs\"]")).toBeVisible()
 
       // 返回到企业信息页面
-      await page.goto("/profile/employer")
+      await page.goto("/#/profile/employer")
 
       // 验证企业信息保存完整
       await expect(page.locator("[data-testid=\"employer-profile-name\"]")).toHaveValue(new RegExp(companyUsername))
       await expect(page.locator("[data-testid=\"employer-profile-email\"]")).toHaveValue(new RegExp(companyUsername))
 
       // 返回到资质认证页面
-      await page.goto("/profile/certificates")
+      await page.goto("/#/profile/certificates")
 
       // 验证提交的资质证书仍然存在
       await expect(page.locator("text=营业执照")).toBeVisible()
@@ -297,7 +297,7 @@ test.describe("企业用户端到端完整流程测试", () => {
       await page.click("[data-testid=\"logout-confirm-btn\"]")
 
       // 验证退出成功，跳转到登录页面
-      await expect(page).toHaveURL("/login")
+      await expect(page).toHaveURL("/#/login")
       await expect(page.locator("[data-testid=\"login-username\"]")).toBeVisible()
 
       // 验证记住的凭据仍然存在
@@ -313,22 +313,22 @@ test.describe("企业用户端到端完整流程测试", () => {
       // 处理验证码
       await page.click("[data-testid=\"login-captcha-image\"]")
       await page.waitForTimeout(1000)
-      await page.fill("[data-testid=\"login-captcha\"]", "1234")
+      await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
 
       await page.click("[data-testid=\"login-submit\"]")
 
       // 验证重新登录成功
-      await expect(page).toHaveURL("/dashboard")
+      await expect(page).toHaveURL("/#/dashboard")
 
       // 导航到企业信息页面
-      await page.goto("/profile/employer")
+      await page.goto("/#/profile/employer")
 
       // 验证所有企业信息仍然存在
       await expect(page.locator("[data-testid=\"employer-profile-name\"]")).toHaveValue(new RegExp(companyUsername))
       await expect(page.locator("[data-testid=\"employer-profile-email\"]")).toHaveValue(new RegExp(companyUsername))
 
       // 导航到资质认证页面
-      await page.goto("/profile/certificates")
+      await page.goto("/#/profile/certificates")
 
       // 验证所有资质证书仍然存在
       await expect(page.locator("text=营业执照")).toBeVisible()
@@ -340,7 +340,7 @@ test.describe("企业用户端到端完整流程测试", () => {
 
   test.describe.serial("错误处理和边界情况", () => {
     test("注册用户名重复检测", async ({ page }) => {
-      await page.goto("/register")
+      await page.goto("/#/register")
 
       // 尝试注册已存在的用户名
       await page.fill("[data-testid=\"register-username\"]", "existingcompany")
@@ -350,7 +350,7 @@ test.describe("企业用户端到端完整流程测试", () => {
       await page.click("[data-testid=\"register-role-employer\"]")
       await page.click("[data-testid=\"register-captcha-image\"]")
       await page.waitForTimeout(1000)
-      await page.fill("[data-testid=\"register-captcha\"]", "1234")
+      await page.fill("[data-testid=\"register-captcha\"]", "it1knq")
       await page.click("[data-testid=\"register-agree-checkbox\"]")
       await page.click("[data-testid=\"register-submit\"]")
 
@@ -359,7 +359,7 @@ test.describe("企业用户端到端完整流程测试", () => {
     })
 
     test("登录密码错误处理", async ({ page }) => {
-      await page.goto("/login")
+      await page.goto("/#/login")
 
       // 使用错误的密码
       await page.fill("[data-testid=\"login-username\"]", "testcompany")
@@ -367,7 +367,7 @@ test.describe("企业用户端到端完整流程测试", () => {
 
       await page.click("[data-testid=\"login-captcha-image\"]")
       await page.waitForTimeout(1000)
-      await page.fill("[data-testid=\"login-captcha\"]", "1234")
+      await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
       await page.click("[data-testid=\"login-submit\"]")
 
       // 验证错误提示
@@ -376,14 +376,14 @@ test.describe("企业用户端到端完整流程测试", () => {
 
     test("企业信息表单验证", async ({ page }) => {
       // 登录
-      await page.goto("/login")
+      await page.goto("/#/login")
       await page.fill("[data-testid=\"login-username\"]", "testcompany")
       await page.fill("[data-testid=\"login-password\"]", "Test123456!")
-      await page.fill("[data-testid=\"login-captcha\"]", "1234")
+      await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
       await page.click("[data-testid=\"login-submit\"]")
 
       // 导航到企业信息页面并编辑
-      await page.goto("/profile/employer")
+      await page.goto("/#/profile/employer")
       await page.click("[data-testid=\"employer-profile-edit-btn\"]")
 
       // 清空必填字段
@@ -398,14 +398,14 @@ test.describe("企业用户端到端完整流程测试", () => {
 
     test("资质认证文件验证", async ({ page }) => {
       // 登录
-      await page.goto("/login")
+      await page.goto("/#/login")
       await page.fill("[data-testid=\"login-username\"]", "testcompany")
       await page.fill("[data-testid=\"login-password\"]", "Test123456!")
-      await page.fill("[data-testid=\"login-captcha\"]", "1234")
+      await page.fill("[data-testid=\"login-captcha\"]", "it1knq")
       await page.click("[data-testid=\"login-submit\"]")
 
       // 导航到资质认证页面
-      await page.goto("/profile/certificates")
+      await page.goto("/#/profile/certificates")
       await page.click("[data-testid=\"certificates-submit-btn\"]")
 
       // 尝试不填写必填字段

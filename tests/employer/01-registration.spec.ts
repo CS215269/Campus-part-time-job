@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test"
 
 test.describe("企业用户注册流程", () => {
   test.beforeEach(async ({ page }) => {
-    // 每次测试前导航到注册页面
-    await page.goto("/register")
+    // 每次测试前导航到注册页面（使用 hash 路由格式）
+    await page.goto("/#/register")
   })
 
   test("成功注册企业账户", async ({ page }) => {
@@ -28,8 +28,8 @@ test.describe("企业用户注册流程", () => {
     // 等待验证码刷新
     await page.waitForTimeout(1000)
 
-    // 假设验证码为1234（实际应用中需要OCR或手动输入）
-    await page.fill("[data-testid=\"register-captcha\"]", "1234")
+    // 录入验证码
+    await page.fill("[data-testid=\"register-captcha\"]", "it1knq")
 
     // 同意协议
     const agreeCheckbox = page.locator("[data-testid=\"register-agree-checkbox\"]")
@@ -42,7 +42,7 @@ test.describe("企业用户注册流程", () => {
     await submitButton.click()
 
     // 验证注册成功，跳转到登录页面
-    await page.waitForURL("/login")
+    await page.waitForURL("/#/login")
     await expect(page.locator("text=注册成功，请登录")).toBeVisible()
   })
 
@@ -74,7 +74,7 @@ test.describe("企业用户注册流程", () => {
     )
     await employerRoleButton.click()
 
-    await page.fill("[data-testid=\"register-captcha\"]", "1234")
+    await page.fill("[data-testid=\"register-captcha\"]", "it1knq")
 
     // 同意协议
     const agreeCheckbox = page.locator("[data-testid=\"register-agree-checkbox\"]")
@@ -142,7 +142,7 @@ test.describe("企业用户注册流程", () => {
     )
     await employerRoleButton.click()
 
-    await page.fill("[data-testid=\"register-captcha\"]", "1234")
+    await page.fill("[data-testid=\"register-captcha\"]", "it1knq")
 
     // 提交注册（未勾选同意协议）
     const submitButton = page.locator("[data-testid=\"register-submit\"]")
@@ -196,15 +196,15 @@ test.describe("企业用户注册流程", () => {
   })
 
   test("从登录页面跳转到注册页面", async ({ page }) => {
-    // 先导航到登录页面
-    await page.goto("/login")
+    // 先导航到登录页面（使用 hash 路由格式）
+    await page.goto("/#/login")
 
     // 点击注册链接
     const registerLink = page.locator("[data-testid=\"login-register-link\"]")
     await registerLink.click()
 
     // 验证跳转到注册页面
-    await expect(page).toHaveURL("/register")
+    await expect(page).toHaveURL("/#/register")
     await expect(page.locator("[data-testid=\"register-username\"]")).toBeVisible()
   })
 
